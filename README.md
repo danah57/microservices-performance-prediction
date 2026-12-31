@@ -1,8 +1,7 @@
 # Calibrated Digital Twin for Online Services
 
-A five-day research MVP that measures a small synthetic e-commerce system, calibrates per-request service costs, simulates overload, validates predictions against held-out load tests, and explains candidate fixes.
+A MVP that measures a small synthetic e-commerce system, calibrates per-request service costs, simulates overload, validates predictions against held-out load tests, and explains candidate fixes.
 
-> **Starter scaffold notice:** this repository contains the initial environment, three minimal APIs, shared contracts, and a first single-service queue simulator. It is not yet the complete proposal implementation. In particular, order persistence, full benchmark automation, ML calibration, multi-service queue propagation, diagnosis, and dashboard comparisons remain team tasks. The payment endpoint is mock-only; no real payments or customer data are used.
 
 ## Architecture
 
