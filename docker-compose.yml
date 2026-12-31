@@ -1,0 +1,159 @@
+name: ${COMPOSE_PROJECT_NAME:-digital-twin}
+
+x-app-build: &app-build
+  image: digital-twin-app:local
+  build:
+    context: .
+    dockerfile: Dockerfile
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-digital_twin}
+      POSTGRES_USER: ${POSTGRES_USER:-twin_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-only}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 512m
+    cpus: 1.0
+    networks: [twin]
+
+  catalog:
+    <<: *app-build
+    command: ["uvicorn", "apps.catalog.main:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "${CATALOG_UVICORN_WORKERS:-1}"]
+    environment:
+      SERVICE_NAME: catalog
+      CATALOG_DELAY_MS: ${CATALOG_DELAY_MS:-0}
+    ports:
+      - "127.0.0.1:8001:8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: ${CATALOG_MEMORY_LIMIT:-512m}
+    cpus: ${CATALOG_CPUS:-1.0}
+    networks: [twin]
+
+  payment:
+    <<: *app-build
+    command: ["uvicorn", "apps.payment.main:app", "--host", "0.0.0.0", "--port", "8003", "--workers", "${PAYMENT_UVICORN_WORKERS:-1}"]
+    environment:
+      SERVICE_NAME: payment
+      PAYMENT_DELAY_MS: ${PAYMENT_DELAY_MS:-25}
+    ports:
+      - "127.0.0.1:8003:8003"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: ${PAYMENT_MEMORY_LIMIT:-512m}
+    cpus: ${PAYMENT_CPUS:-1.0}
+    networks: [twin]
+
+  checkout:
+    <<: *app-build
+    command: ["uvicorn", "apps.checkout.main:app", "--host", "0.0.0.0", "--port", "8002", "--workers", "${CHECKOUT_UVICORN_WORKERS:-1}"]
+    environment:
+      SERVICE_NAME: checkout
+      CATALOG_URL: http://catalog:8001
+      PAYMENT_URL: http://payment:8003
+      PAYMENT_TIMEOUT_SECONDS: "2.0"
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DATABASE_NAME: ${POSTGRES_DB:-digital_twin}
+      DATABASE_USER: ${POSTGRES_USER:-twin_user}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-only}
+    ports:
+      - "127.0.0.1:8002:8002"
+    depends_on:
+      catalog:
+        condition: service_healthy
+      payment:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: ${CHECKOUT_MEMORY_LIMIT:-512m}
+    cpus: ${CHECKOUT_CPUS:-1.0}
+    networks: [twin]
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=2d
+    volumes:
+      - ./configs/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on:
+      catalog:
+        condition: service_healthy
+      checkout:
+        condition: service_healthy
+      payment:
+        condition: service_healthy
+    networks: [twin]
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: local-admin-change-me
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+    networks: [twin]
+
+  dashboard:
+    <<: *app-build
+    command: ["streamlit", "run", "apps/dashboard.py", "--server.address=0.0.0.0", "--server.port=8501", "--browser.gatherUsageStats=false"]
+    environment:
+      DASHBOARD_TITLE: Calibrated Digital Twin
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      - checkout
+    networks: [twin]
+
+  locust:
+    <<: *app-build
+    profiles: [loadtest]
+    command: ["locust", "-f", "/app/loadtests/locustfile.py", "--host", "http://checkout:8002", "--web-host", "0.0.0.0"]
+    ports:
+      - "127.0.0.1:8089:8089"
+    depends_on:
+      checkout:
+        condition: service_healthy
+    networks: [twin]
+
+volumes:
+  postgres_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  twin:
+    name: ${COMPOSE_PROJECT_NAME:-digital-twin}-network

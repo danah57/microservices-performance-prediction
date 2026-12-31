@@ -1,0 +1,47 @@
+schema_version: 1
+system_name: demo-shop
+normal_traffic_rps: 10.0
+thresholds:
+  breaking_p95_ms: 500.0
+  breaking_error_rate: 0.01
+services:
+  catalog:
+    kind: application
+    workers: 1
+    replicas: 1
+    cpu_limit_millicores: 1000
+    memory_limit_mb: 512
+    connection_pool_size: 10
+    timeout_ms: 1000
+    service_time_ms: 35.0
+    depends_on: []
+  checkout:
+    kind: application
+    workers: 1
+    replicas: 1
+    cpu_limit_millicores: 1000
+    memory_limit_mb: 512
+    connection_pool_size: 5
+    timeout_ms: 1000
+    service_time_ms: 45.0
+    depends_on: [catalog, payment, postgres]
+  payment:
+    kind: application
+    workers: 1
+    replicas: 1
+    cpu_limit_millicores: 1000
+    memory_limit_mb: 512
+    connection_pool_size: 10
+    timeout_ms: 1500
+    service_time_ms: 25.0
+    depends_on: []
+  postgres:
+    kind: database
+    workers: 1
+    replicas: 1
+    cpu_limit_millicores: 1000
+    memory_limit_mb: 512
+    connection_pool_size: 10
+    timeout_ms: 1000
+    service_time_ms: 12.0
+    depends_on: []
