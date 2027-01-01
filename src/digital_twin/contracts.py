@@ -99,6 +99,7 @@ class BenchmarkRecord(StrictModel):
     completed_rps: float = Field(ge=0)
     failed_rps: float = Field(ge=0)
     error_rate: float = Field(ge=0, le=1)
+    mean_ms: float | None = Field(default=None, ge=0)
     p50_ms: float = Field(ge=0)
     p95_ms: float = Field(ge=0)
     p99_ms: float = Field(ge=0)
@@ -294,6 +295,7 @@ class ServiceSimulationStats(StrictModel):
 class SystemSimulationResult(StrictModel):
     result_kind: Literal["simulated"] = "simulated"
     scenario: str = Field(min_length=1)
+    arrival_rate_rps: float = Field(gt=0)
     requests_generated: int = Field(ge=0)
     requests_succeeded: int = Field(ge=0)
     throughput_rps: float = Field(ge=0)
@@ -312,6 +314,31 @@ class CapacityResult(StrictModel):
     )
     tested_up_to_rps: float = Field(gt=0)
     first_saturated_service: str | None = None
+
+
+# --- Twin accuracy (Role 2) ---
+
+
+class TwinValidationPoint(StrictModel):
+    """Simulated and measured p95 for the entry service at one traffic level."""
+
+    target_rps: float = Field(gt=0)
+    measured_p95_ms: float = Field(gt=0)
+    simulated_p95_ms: float = Field(ge=0)
+    error_percent: float = Field(ge=0)
+
+
+class TwinValidationReport(StrictModel):
+    points: list[TwinValidationPoint] = Field(min_length=1)
+    calibration_run_ids: list[str] = Field(min_length=1)
+    validation_run_ids: list[str] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_split(self) -> TwinValidationReport:
+        shared = set(self.calibration_run_ids) & set(self.validation_run_ids)
+        if shared:
+            raise ValueError(f"Runs used for both calibration and validation: {sorted(shared)}")
+        return self
 
 
 # --- ML and AIOps (Role 4) ---

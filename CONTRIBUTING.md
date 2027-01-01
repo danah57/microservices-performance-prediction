@@ -27,6 +27,6 @@ A task is done when code is committed, tests cover the expected behavior, docs/c
 ## Dataset hygiene
 
 - Keep `run_id`, scenario, load multiplier, repeat, and UTC timestamp on every row.
-- Keep 4x/5x validation workloads out of training and feature selection.
+- Keep 4x-6x validation workloads out of training and feature selection.
 - Reject a benchmark run when achieved load is more than 5% below target, or document why it is retained.
 - Keep raw logs separate from normalized dataset output; preserve the raw run metadata.

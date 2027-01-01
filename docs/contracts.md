@@ -28,6 +28,7 @@ These are the agreed entry points. Each owner implements theirs with this signat
 | 2 | `benchmarking.runner.run_benchmark(system, load_multipliers, repeats)` | `list[BenchmarkRecord]` |
 | 2 | `performance.calibration.calibrate(system, records)` | `CalibrationReport` |
 | 2 | `performance.calibration.apply_calibration(system, report)` | `SystemConfig` |
+| 2 | `performance.accuracy.compare_with_measurements(simulations, records, calibration_run_ids)` | `TwinValidationReport` |
 | 3 | `simulation.multi_service.simulate_system(request)` | `SystemSimulationResult` |
 | 3 | `simulation.capacity.find_max_safe_traffic(request, max_rps)` | `CapacityResult` |
 | 4 | `analysis.ml.performance_predictor.predict(model, system, target_rps)` | `list[MLPrediction]` |

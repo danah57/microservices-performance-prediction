@@ -178,7 +178,7 @@ src/digital_twin/          The platform (* = planned, description only)
   ingestion/               kubernetes.py, system_yaml.py
   twin/                    generator.py, topology.py*
   benchmarking/            dataset.py, runner.py*, prometheus.py*, validation.py*
-  performance/             profiles.py, calibration.py*
+  performance/             profiles.py, calibration.py*, accuracy.py*
   simulation/              service_queue.py, scenarios.py*, multi_service.py*, capacity.py*
   analysis/                bottlenecks.py*, business_impact.py*
     ml/                    dataset.py*, preprocessing.py*, performance_predictor.py*,
@@ -199,14 +199,14 @@ examples/demo_shop/        Example client system
 deploy/                    Prometheus and Grafana configuration
 scripts/                   build_twin, validate_config, smoke_test
 tests/                     Automated tests, grouped by module
-docs/                      Contracts and five-day plan
+docs/                      Workflow, contracts and five-day plan
 ```
 
 ## Working rules for the first five days
 
 1. Agree on contracts before changing them. `docs/contracts.md` is the shared reference.
 2. Start with checkout-only calibration and validation before claiming whole-shop accuracy.
-3. Keep 1x–3x training data separate from 4x/5x validation data.
+3. Keep 1x–3x training data separate from 4x–6x validation data.
 4. Record misses, reject runs with achieved load more than 5% below target unless justified, and keep machine/configuration metadata with every run.
 5. Use measured evidence for root causes and money estimates. Treat financial figures as editable estimates with visible assumptions, never promises.
 6. Read `CONTRIBUTING.md` and `docs/five-day-plan.md` before splitting work.

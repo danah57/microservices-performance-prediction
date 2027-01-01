@@ -8,6 +8,7 @@ from digital_twin.contracts import (
     ServiceDefinition,
     SystemSimulationRequest,
     Topology,
+    TwinValidationReport,
     WhatIfRequest,
 )
 
@@ -119,4 +120,17 @@ def test_training_and_test_runs_must_be_separate() -> None:
     with pytest.raises(ValidationError, match="both training and testing"):
         ModelEvaluation(
             target="p95_ms", mae=1, rmse=1, r2=0.5, train_run_ids=["a", "b"], test_run_ids=["b"]
+        )
+
+
+def test_calibration_and_validation_runs_must_be_separate() -> None:
+    point = {
+        "target_rps": 40,
+        "measured_p95_ms": 100,
+        "simulated_p95_ms": 110,
+        "error_percent": 10,
+    }
+    with pytest.raises(ValidationError, match="both calibration and validation"):
+        TwinValidationReport.model_validate(
+            {"points": [point], "calibration_run_ids": ["a"], "validation_run_ids": ["a"]}
         )
