@@ -98,7 +98,7 @@ services:
 
   checkout:
     <<: *shop-build
-    command: ["uvicorn", "examples.demo_shop.checkout.main:app", "--host", "0.0.0.0", "--port", "8002"]
+    command: ["uvicorn", "examples.demo_shop.checkout.main:app", "--host", "0.0.0.0", "--port", "8002", "--timeout-keep-alive", "75"]
     environment:
       SERVICE_NAME: checkout
       CHECKOUT_CPU_MS: ${CHECKOUT_CPU_MS:-10}

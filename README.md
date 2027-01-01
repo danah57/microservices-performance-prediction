@@ -149,7 +149,12 @@ The shop is built with production practices, but it is still a test system. Befo
 docker compose --profile loadtest up --build -d locust
 ```
 
-Open http://localhost:8089. Start with a very low user count on a laptop. The initial Locust file is a smoke/load-test starting point, not a calibrated benchmark harness. It does not yet emit the proposal's complete normalized dataset.
+Open http://localhost:8089. Start with low traffic on a laptop. There are two ways to run a test:
+
+- **Fixed speed (use this for calibration):** open the custom parameters in the start form and set **Target RPS**, for example 10. Use 100 users and a ramp-up of 50. The users share the target rate and send orders at random times.
+- **Fixed number of users:** leave Target RPS at 0. Each user waits 0.1–0.5 seconds between orders.
+
+Run each speed for at least 5 minutes. Always compare the measured RPS with the target: if it is lower, the shop could not keep up. This setup does not yet produce the complete benchmark dataset described in the contracts.
 
 To test several replicas of a service, use the scaling override, which removes the fixed host ports (Docker Compose 2.24.4 or newer):
 
