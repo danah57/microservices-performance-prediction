@@ -5,6 +5,16 @@ thresholds:
   breaking_p95_ms: 500.0
   breaking_error_rate: 0.01
 services:
+  frontend:
+    kind: application
+    workers: 1
+    replicas: 1
+    cpu_limit_millicores: 500
+    memory_limit_mb: 128
+    service_time_ms: 2.0
+    service_time_source: user_estimate
+    service_time_confidence: low
+    depends_on: [catalog, checkout]
   catalog:
     kind: application
     workers: 1
@@ -16,7 +26,7 @@ services:
     service_time_ms: 35.0
     service_time_source: user_estimate
     service_time_confidence: low
-    depends_on: []
+    depends_on: [postgres]
   checkout:
     kind: application
     workers: 1

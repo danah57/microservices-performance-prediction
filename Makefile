@@ -12,7 +12,7 @@ help:
 	@echo "loadtest  Start the optional Locust UI"
 
 install:
-	python -m pip install -e '.[dev,ml,dashboard,load]'
+	python -m pip install -e '.[dev,ml,dashboard,load,demo]'
 
 test:
 	pytest

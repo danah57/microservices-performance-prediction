@@ -15,12 +15,14 @@ spec:
     spec:
       containers:
         - name: catalog
-          image: digital-twin-app:local
+          image: demo-shop:local
           ports:
             - containerPort: 8001
           env:
             - name: SERVICE_NAME
               value: "catalog"
+            - name: DATABASE_HOST
+              value: "postgres"
           resources:
             limits:
               cpu: "1"

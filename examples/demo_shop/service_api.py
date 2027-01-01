@@ -1,6 +1,7 @@
 """Common health endpoints and Prometheus HTTP metrics for demo services."""
 
 import os
+from collections.abc import Awaitable, Callable
 from time import perf_counter, thread_time
 
 from fastapi import FastAPI, Request
@@ -39,7 +40,11 @@ def _route_path(request: Request) -> str:
     return getattr(request.scope.get("route"), "path", "unmatched")
 
 
-def create_service_app(service_name: str, lifespan=None) -> FastAPI:
+def create_service_app(
+    service_name: str,
+    lifespan=None,
+    readiness_check: Callable[[Request], Awaitable[None]] | None = None,
+) -> FastAPI:
     app = FastAPI(
         title=f"Demo {service_name.title()} Service", version="0.1.0", lifespan=lifespan
     )
@@ -64,8 +69,9 @@ def create_service_app(service_name: str, lifespan=None) -> FastAPI:
         return {"status": "ok", "service": service_name}
 
     @app.get("/readyz", tags=["health"])
-    async def readyz() -> dict[str, str]:
-        # Extend this with dependency checks as integration work progresses.
+    async def readyz(request: Request) -> dict[str, str]:
+        if readiness_check:
+            await readiness_check(request)
         return {"status": "ready", "service": service_name}
 
     @app.get("/metrics", include_in_schema=False)

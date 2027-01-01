@@ -1,10 +1,15 @@
 name: ${COMPOSE_PROJECT_NAME:-digital-twin}
 
-x-app-build: &app-build
-  image: digital-twin-app:local
+x-shop-build: &shop-build
   build:
     context: .
-    dockerfile: Dockerfile
+    target: shop
+  restart: unless-stopped
+
+x-platform-build: &platform-build
+  build:
+    context: .
+    target: platform
   restart: unless-stopped
 
 services:
@@ -19,7 +24,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 3s
       retries: 20
@@ -27,17 +32,45 @@ services:
     cpus: 1.0
     networks: [twin]
 
+  # Updates the database structure, then exits.
+  migrate:
+    <<: *shop-build
+    restart: "no"
+    command: ["python", "-m", "examples.demo_shop.database.migrate"]
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DATABASE_NAME: ${POSTGRES_DB:-digital_twin}
+      DATABASE_USER: ${POSTGRES_USER:-twin_user}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-only}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [twin]
+
   catalog:
-    <<: *app-build
+    <<: *shop-build
     command: ["uvicorn", "examples.demo_shop.catalog.main:app", "--host", "0.0.0.0", "--port", "8001"]
     environment:
       SERVICE_NAME: catalog
       CATALOG_CPU_MS: ${CATALOG_CPU_MS:-5}
       CATALOG_DELAY_MS: ${CATALOG_DELAY_MS:-0}
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DATABASE_NAME: ${POSTGRES_DB:-digital_twin}
+      DATABASE_USER: ${POSTGRES_USER:-twin_user}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-only}
+      DATABASE_POOL_SIZE: ${CATALOG_DATABASE_POOL_SIZE:-10}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET:-}
+      ADMIN_COOKIE_SECURE: ${ADMIN_COOKIE_SECURE:-false}
     ports:
       - "127.0.0.1:8001:8001"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/healthz', timeout=2)"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/readyz', timeout=2)"]
       interval: 5s
       timeout: 3s
       retries: 20
@@ -46,7 +79,7 @@ services:
     networks: [twin]
 
   payment:
-    <<: *app-build
+    <<: *shop-build
     command: ["uvicorn", "examples.demo_shop.payment.main:app", "--host", "0.0.0.0", "--port", "8003"]
     environment:
       SERVICE_NAME: payment
@@ -64,7 +97,7 @@ services:
     networks: [twin]
 
   checkout:
-    <<: *app-build
+    <<: *shop-build
     command: ["uvicorn", "examples.demo_shop.checkout.main:app", "--host", "0.0.0.0", "--port", "8002"]
     environment:
       SERVICE_NAME: checkout
@@ -78,6 +111,7 @@ services:
       DATABASE_NAME: ${POSTGRES_DB:-digital_twin}
       DATABASE_USER: ${POSTGRES_USER:-twin_user}
       DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-only}
+      DATABASE_POOL_SIZE: ${CHECKOUT_DATABASE_POOL_SIZE:-5}
     ports:
       - "127.0.0.1:8002:8002"
     depends_on:
@@ -85,15 +119,39 @@ services:
         condition: service_healthy
       payment:
         condition: service_healthy
-      postgres:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/healthz', timeout=2)"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/readyz', timeout=2)"]
       interval: 5s
       timeout: 3s
       retries: 20
     mem_limit: ${CHECKOUT_MEMORY_LIMIT:-512m}
     cpus: ${CHECKOUT_CPUS:-1.0}
+    networks: [twin]
+
+  frontend:
+    image: nginx:1.28-alpine
+    environment:
+      CATALOG_URL: http://catalog:8001
+      CHECKOUT_URL: http://checkout:8002
+    volumes:
+      - ./examples/demo_shop/frontend/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./examples/demo_shop/frontend/public:/usr/share/nginx/html:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      catalog:
+        condition: service_healthy
+      checkout:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 128m
+    cpus: 0.5
     networks: [twin]
 
   prometheus:
@@ -132,7 +190,7 @@ services:
     networks: [twin]
 
   dashboard:
-    <<: *app-build
+    <<: *platform-build
     command: ["streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0", "--server.port=8501", "--browser.gatherUsageStats=false"]
     environment:
       DASHBOARD_TITLE: Calibrated Digital Twin
@@ -143,7 +201,7 @@ services:
     networks: [twin]
 
   locust:
-    <<: *app-build
+    <<: *platform-build
     profiles: [loadtest]
     command: ["locust", "-f", "/app/examples/demo_shop/locustfile.py", "--host", "http://checkout:8002", "--web-host", "0.0.0.0"]
     ports:

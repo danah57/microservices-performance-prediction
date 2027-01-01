@@ -52,7 +52,9 @@ The distinction matters because an asynchronous service can wait for many reques
 
 `SimulationRequest` and `SimulationResult` belong to the original single-service model. Use `SystemSimulationRequest` and `SystemSimulationResult` for the whole system.
 
-List declared services that requests never call in `excluded_services`. For the demo shop that is `postgres`: Checkout is configured with its address but does not use it, so it is not calibrated either.
+List declared services that requests never call in `excluded_services`. The demo shop has none: Catalog reads products from `postgres` and Checkout saves orders there. Benchmarks call Checkout directly, so use it as `entry_service`; the frontend is then not simulated.
+
+`postgres` exposes no Prometheus metrics, so its service time cannot be measured directly yet.
 
 `SimulationRequest` currently describes a single service with fixed mean service time and a fixed worker count. `SimulationResult` returns generated/completed/timed-out requests, latency percentiles, error rate, and maximum waiting queue length. This interface is intentionally a first vertical slice; it is not yet the proposal's complete multi-service twin with connection pools and dependency propagation.
 
