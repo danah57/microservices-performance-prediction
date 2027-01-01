@@ -76,6 +76,14 @@ def _resource(containers: list[dict[str, Any]], resource: str, notes: list[str])
     return total
 
 
+def _requested(containers: list[dict[str, Any]], resource: str) -> Decimal | None:
+    """Sum the pod's requests, or None if any container does not state one."""
+    values = [
+        ((item.get("resources") or {}).get("requests") or {}).get(resource) for item in containers
+    ]
+    return None if None in values else sum(map(_quantity, values), Decimal(0))
+
+
 def _target_host(name: str, value: str) -> str | None:
     if "://" in value:
         return urlsplit(value).hostname
@@ -122,7 +130,7 @@ def load_kubernetes_manifests(path: str | Path) -> list[InfrastructureComponent]
         name = workload["metadata"]["name"]
         containers = workload["spec"]["template"]["spec"]["containers"]
         notes: list[str] = []
-        depends_on: set[str] = set()
+        evidence: dict[str, str] = {}
         for container in containers:
             if container.get("envFrom"):
                 notes.append(f"{container['name']}: envFrom not inspected for dependencies")
@@ -133,7 +141,7 @@ def load_kubernetes_manifests(path: str | Path) -> list[InfrastructureComponent]
                 host = _target_host(variable["name"], str(variable.get("value", "")))
                 target = _resolve(host, _namespace(workload), targets) if host else None
                 if target and target != name:
-                    depends_on.add(target)
+                    evidence.setdefault(target, f"environment variable {variable['name']}")
 
         images = {
             str(item.get("image", "")).split("@")[0].split("/")[-1].split(":")[0]
@@ -141,14 +149,20 @@ def load_kubernetes_manifests(path: str | Path) -> list[InfrastructureComponent]
         }
         cpu = _resource(containers, "cpu", notes)
         memory = _resource(containers, "memory", notes)
+        cpu_request = _requested(containers, "cpu")
+        memory_request = _requested(containers, "memory")
         components.append(
             InfrastructureComponent(
                 name=name,
                 kind="database" if images & DATABASE_IMAGES else "application",
+                images=[item["image"] for item in containers if item.get("image")],
+                cpu_request_millicores=None if cpu_request is None else int(cpu_request * 1000),
+                memory_request_mb=None if memory_request is None else int(memory_request / 2**20),
                 replicas=workload["spec"].get("replicas", 1),
                 cpu_limit_millicores=None if cpu is None else int(cpu * 1000),
                 memory_limit_mb=None if memory is None else int(memory / 2**20),
-                depends_on=sorted(depends_on),
+                depends_on=sorted(evidence),
+                dependency_evidence=evidence,
                 notes=notes,
             )
         )

@@ -6,7 +6,7 @@ from digital_twin.ingestion.kubernetes import load_kubernetes_manifests
 from digital_twin.ingestion.system_yaml import load_system_config
 from digital_twin.twin.generator import generate_twin
 
-DEMO = Path(__file__).resolve().parents[1] / "examples" / "demo_shop"
+DEMO = Path(__file__).resolve().parents[2] / "examples" / "demo_shop"
 
 MANIFEST = """
 apiVersion: apps/v1
@@ -71,6 +71,8 @@ def components(tmp_path):
 def test_resources_and_gaps_are_extracted(components) -> None:
     api = components["api"]
     assert (api.replicas, api.cpu_limit_millicores, api.memory_limit_mb) == (3, 250, 1024)
+    assert (api.cpu_request_millicores, api.memory_request_mb) == (250, None)
+    assert api.images == ["registry.local:5000/team/api:1.0"]
     assert any("no cpu limit; using its request" in note for note in api.notes)
     assert any("SECRET_URL" in note for note in api.notes)
     assert components["main-database"].kind == "database"
@@ -80,6 +82,9 @@ def test_resources_and_gaps_are_extracted(components) -> None:
 def test_only_in_cluster_hosts_become_dependencies(components) -> None:
     # Resolved through the Service selector; credentials, labels and external hosts are ignored.
     assert components["api"].depends_on == ["main-database"]
+    assert components["api"].dependency_evidence == {
+        "main-database": "environment variable DATABASE_URL"
+    }
 
 
 def test_generated_twin_marks_service_times_as_estimates(components) -> None:

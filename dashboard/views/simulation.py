@@ -1,4 +1,4 @@
-"""View E: configure traffic scenarios and show simulation results.
+"""Page 3: configure traffic and failures, show simulation results.
 
 Planned: not implemented yet.
 """

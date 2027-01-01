@@ -6,7 +6,7 @@ from pydantic import ValidationError
 from digital_twin.contracts import SystemConfig
 from digital_twin.ingestion.system_yaml import load_system_config
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_example_system_config_loads() -> None:

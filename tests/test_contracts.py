@@ -1,7 +1,15 @@
 import pytest
 from pydantic import ValidationError
 
-from digital_twin.contracts import BenchmarkRecord, FixRecommendation
+from digital_twin.contracts import (
+    BenchmarkRecord,
+    FixRecommendation,
+    ModelEvaluation,
+    ServiceDefinition,
+    SystemSimulationRequest,
+    Topology,
+    WhatIfRequest,
+)
 
 
 def sample_record() -> dict[str, object]:
@@ -50,4 +58,65 @@ def test_fix_cost_ranges_must_be_ordered() -> None:
             estimated_avoided_loss_low=200,
             estimated_avoided_loss_high=300,
             uncertainty_note="Based on synthetic benchmark data.",
+        )
+
+
+def simulation_request(**overrides: object) -> dict[str, object]:
+    return {
+        "system": {
+            "system_name": "shop",
+            "normal_traffic_rps": 10,
+            "services": {"checkout": {"depends_on": ["payment"]}, "payment": {}},
+        },
+        "entry_service": "checkout",
+        "scenario": {"name": "baseline", "arrival_rate_rps": 10},
+        **overrides,
+    }
+
+
+def test_cpu_time_cannot_exceed_service_time() -> None:
+    with pytest.raises(ValidationError, match="cpu_time_ms"):
+        ServiceDefinition(service_time_ms=10, cpu_time_ms=11)
+
+
+def test_topology_edges_must_use_known_nodes() -> None:
+    edge = {"source": "checkout", "target": "missing", "evidence": "PAYMENT_URL"}
+    with pytest.raises(ValidationError, match="unknown nodes"):
+        Topology.model_validate({"system_name": "shop", "nodes": ["checkout"], "edges": [edge]})
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"entry_service": "missing"},
+        {"excluded_services": ["missing"]},
+        {
+            "scenario": {
+                "name": "failure",
+                "arrival_rate_rps": 10,
+                "failures": [{"service": "missing", "duration_seconds": 5}],
+            }
+        },
+    ],
+)
+def test_simulation_rejects_unknown_services(overrides: dict[str, object]) -> None:
+    with pytest.raises(ValidationError, match="Unknown services"):
+        SystemSimulationRequest.model_validate(simulation_request(**overrides))
+
+
+def test_what_if_rejects_changes_to_unknown_services() -> None:
+    change = {
+        "service": "missing",
+        "setting": "replicas",
+        "new_value": 2,
+        "assumption": "Traffic is spread evenly.",
+    }
+    with pytest.raises(ValidationError, match="unknown services"):
+        WhatIfRequest.model_validate({"baseline": simulation_request(), "changes": [change]})
+
+
+def test_training_and_test_runs_must_be_separate() -> None:
+    with pytest.raises(ValidationError, match="both training and testing"):
+        ModelEvaluation(
+            target="p95_ms", mae=1, rmse=1, r2=0.5, train_run_ids=["a", "b"], test_run_ids=["b"]
         )

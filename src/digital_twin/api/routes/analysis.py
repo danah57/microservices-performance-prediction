@@ -1,4 +1,4 @@
-"""Endpoints: bottleneck analysis and business impact.
+"""Endpoints: bottlenecks, ML predictions, anomalies and business impact.
 
 Planned: not implemented yet.
 """

@@ -135,6 +135,16 @@ docker compose --profile loadtest up --build -d locust
 
 Open http://localhost:8089. Start with a very low user count on a laptop. The initial Locust file is a smoke/load-test starting point, not a calibrated benchmark harness. It does not yet emit the proposal's complete normalized dataset.
 
+To test several replicas of a service, use the scaling override, which removes the fixed host ports (Docker Compose 2.24.4 or newer):
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.scale.yml up -d --scale payment=2
+```
+
+Each container runs one Uvicorn worker, because Prometheus would otherwise see only one worker's metrics. Scale with replicas instead. Checkout keeps connections open, so traffic may not be spread perfectly evenly between replicas.
+
+The `*_CPU_MS` settings in `.env` control how much CPU each request uses. This work is synthetic: it exists so the services can reach their limits on a laptop.
+
 ### 8. Run Python checks locally (optional)
 
 Use a Python 3.12 environment inside WSL:
@@ -171,13 +181,15 @@ src/digital_twin/          The platform (* = planned, description only)
   performance/             profiles.py, calibration.py*
   simulation/              service_queue.py, scenarios.py*, multi_service.py*, capacity.py*
   analysis/                bottlenecks.py*, business_impact.py*
+    ml/                    dataset.py*, preprocessing.py*, performance_predictor.py*,
+                           anomaly_detector.py*, evaluation.py*, model_manager.py*
   recommendations/         fixes.py*, what_if.py*
   api/                     main.py*, storage.py*
     routes/                infrastructure.py*, twins.py*, benchmarks.py*, simulations.py*,
                            analysis.py*, recommendations.py*
 dashboard/                 app.py (static shell), api_client.py*
-  views/                   infrastructure.py*, benchmarking.py*, digital_twin.py*, simulation.py*,
-                           bottlenecks.py*, recommendations.py*, business_impact.py*
+  views/                   infrastructure.py*, benchmark_twin.py*, simulation.py*,
+                           analysis_fixes.py*, business_impact.py*
 examples/demo_shop/        Example client system
   catalog/ checkout/ payment/   FastAPI services
   service_api.py           Their shared health checks and metrics
@@ -186,7 +198,7 @@ examples/demo_shop/        Example client system
   locustfile.py            Checkout load test
 deploy/                    Prometheus and Grafana configuration
 scripts/                   build_twin, validate_config, smoke_test
-tests/                     Automated tests
+tests/                     Automated tests, grouped by module
 docs/                      Contracts and five-day plan
 ```
 

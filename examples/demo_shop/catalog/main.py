@@ -3,13 +3,14 @@
 import asyncio
 import os
 
-from examples.demo_shop.service_api import create_service_app
+from examples.demo_shop.service_api import create_service_app, use_cpu
 
 app = create_service_app("catalog")
 
 
 @app.get("/products/{product_id}", tags=["catalog"])
 async def get_product(product_id: int) -> dict[str, object]:
+    use_cpu("CATALOG_CPU_MS")
     delay_ms = max(0.0, float(os.getenv("CATALOG_DELAY_MS", "0")))
     if delay_ms:
         await asyncio.sleep(delay_ms / 1000.0)

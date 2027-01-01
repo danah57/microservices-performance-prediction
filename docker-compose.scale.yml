@@ -1,0 +1,10 @@
+# Removes the fixed host ports so the shop services can run several replicas:
+#   docker compose -f docker-compose.yml -f docker-compose.scale.yml up -d --scale payment=2
+# Requires Docker Compose 2.24.4 or newer. Reach the services from inside the Compose network.
+services:
+  catalog:
+    ports: !reset []
+  payment:
+    ports: !reset []
+  checkout:
+    ports: !reset []

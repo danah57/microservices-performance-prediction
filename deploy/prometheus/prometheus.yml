@@ -2,16 +2,26 @@ global:
   scrape_interval: 5s
   evaluation_interval: 5s
 
+# DNS discovery finds every replica of a service, not just one.
 scrape_configs:
   - job_name: catalog
     metrics_path: /metrics
-    static_configs:
-      - targets: [catalog:8001]
+    dns_sd_configs:
+      - names: [catalog]
+        type: A
+        port: 8001
+        refresh_interval: 5s
   - job_name: checkout
     metrics_path: /metrics
-    static_configs:
-      - targets: [checkout:8002]
+    dns_sd_configs:
+      - names: [checkout]
+        type: A
+        port: 8002
+        refresh_interval: 5s
   - job_name: payment
     metrics_path: /metrics
-    static_configs:
-      - targets: [payment:8003]
+    dns_sd_configs:
+      - names: [payment]
+        type: A
+        port: 8003
+        refresh_interval: 5s

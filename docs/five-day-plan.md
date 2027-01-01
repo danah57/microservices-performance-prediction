@@ -1,35 +1,42 @@
 # Five-day MVP plan
 
-## Day 1 — Foundations
-- All members: agree on config, dataset columns, thresholds, contracts, and ownership.
-- Member 1: build/run three mock services and PostgreSQL using Compose.
-- Member 2: verify service metrics and a first Locust run.
-- Member 3: validate the config and run the single-service simulation contract.
-- Member 4: define anomaly evidence and fix-recommendation contract.
-- Member 5: enable CI, tests, and an initial dashboard shell.
+Roles and file ownership are in `CONTRIBUTING.md`. Module interfaces are in `docs/contracts.md`.
 
-**Gate:** clean checkout can start the app; `/checkout` works; config validates; shared contracts are merged.
+## Day 1: shared base
+- Review and merge the contracts, demo shop changes and role ownership.
+- Start the full stack in Docker and confirm that Prometheus reports CPU and memory for each service.
+- Create the five role branches from the same commit.
 
-## Day 2 — Measure
-- Generate baseline runs and check achieved traffic, latency, errors, and resource metrics.
-- Freeze the dataset schema and write a clean run-table output.
-- Extend the simulator with measured service times and timeout assumptions.
+**Gate:** a clean checkout starts, `/checkout` works, and everyone has agreed to the contracts.
 
-**Gate:** one valid end-to-end benchmark row per service/scenario/repeat is produced reproducibly.
+## Day 2: main functionality
+- Role 1: parser error messages, topology.
+- Role 2: benchmark runner, Prometheus collection, validation.
+- Role 3: multi-service flow with separate CPU and waiting time.
+- Role 4: bottleneck rules, ML data pipeline.
+- Role 5: API for upload and topology, first dashboard page.
 
-## Day 3 — Checkout proof
-- Train calibration baselines using only 1x–3x data.
-- Validate against held-out 4x/5x runs.
-- Record errors and decide whether to expand or reduce scope.
+**Gate:** one benchmark run produces valid records from real measurements.
 
-**Gate:** predicted-vs-observed report exists, even if accuracy misses the targets.
+## Day 3: calibration and prediction
+- Role 1: business impact, API service in Docker Compose, image build in CI.
+- Role 2: calibration from 1x-3x traffic, then the full benchmark.
+- Role 3: failures, spikes, timeouts, maximum safe traffic.
+- Role 4: train and evaluate models, anomalies, fixes, what-if.
+- Role 5: remaining endpoints and pages.
 
-## Day 4 — Whole-shop slice
-- Add the remaining services to simulation, the five proposal scenarios, an evidence-based diagnosis, and a dashboard scenario comparison.
+**Gate:** predicted and measured results are compared on held-out 4x-5x runs, even if accuracy misses the targets.
 
-**Gate:** at least baseline plus one candidate fix can be run and compared end-to-end.
+## Day 4: integration
+- Merge in role order, 1 to 5, and run the complete workflow.
 
-## Day 5 — Proof and demo
-- Run integration/regression tests, compute accuracy metrics, document limits, make setup reproducible, and prepare the live demo.
+**Gate:** baseline and one proposed fix can be compared from the dashboard.
 
-**Gate:** a teammate can reproduce the main experiment from a clean checkout. The 105-run matrix is attempted only if the core test is stable and test time remains.
+## Day 5: proof and demo
+- Fix integration bugs, publish accuracy results, document limits and rehearse the demo.
+
+**Gate:** a teammate can reproduce the demo from a clean checkout.
+
+## If time runs short
+
+Keep upload, benchmark, calibration, simulation, bottleneck and what-if. Cut anomaly detection first, then extra dashboard content.

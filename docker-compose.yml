@@ -29,9 +29,10 @@ services:
 
   catalog:
     <<: *app-build
-    command: ["uvicorn", "examples.demo_shop.catalog.main:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "${CATALOG_UVICORN_WORKERS:-1}"]
+    command: ["uvicorn", "examples.demo_shop.catalog.main:app", "--host", "0.0.0.0", "--port", "8001"]
     environment:
       SERVICE_NAME: catalog
+      CATALOG_CPU_MS: ${CATALOG_CPU_MS:-5}
       CATALOG_DELAY_MS: ${CATALOG_DELAY_MS:-0}
     ports:
       - "127.0.0.1:8001:8001"
@@ -46,9 +47,10 @@ services:
 
   payment:
     <<: *app-build
-    command: ["uvicorn", "examples.demo_shop.payment.main:app", "--host", "0.0.0.0", "--port", "8003", "--workers", "${PAYMENT_UVICORN_WORKERS:-1}"]
+    command: ["uvicorn", "examples.demo_shop.payment.main:app", "--host", "0.0.0.0", "--port", "8003"]
     environment:
       SERVICE_NAME: payment
+      PAYMENT_CPU_MS: ${PAYMENT_CPU_MS:-5}
       PAYMENT_DELAY_MS: ${PAYMENT_DELAY_MS:-25}
     ports:
       - "127.0.0.1:8003:8003"
@@ -63,12 +65,14 @@ services:
 
   checkout:
     <<: *app-build
-    command: ["uvicorn", "examples.demo_shop.checkout.main:app", "--host", "0.0.0.0", "--port", "8002", "--workers", "${CHECKOUT_UVICORN_WORKERS:-1}"]
+    command: ["uvicorn", "examples.demo_shop.checkout.main:app", "--host", "0.0.0.0", "--port", "8002"]
     environment:
       SERVICE_NAME: checkout
+      CHECKOUT_CPU_MS: ${CHECKOUT_CPU_MS:-10}
       CATALOG_URL: http://catalog:8001
       PAYMENT_URL: http://payment:8003
       PAYMENT_TIMEOUT_SECONDS: "2.0"
+      CHECKOUT_MAX_CONNECTIONS: ${CHECKOUT_MAX_CONNECTIONS:-100}
       DATABASE_HOST: postgres
       DATABASE_PORT: "5432"
       DATABASE_NAME: ${POSTGRES_DB:-digital_twin}

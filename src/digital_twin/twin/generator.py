@@ -29,7 +29,10 @@ def generate_twin(
         if profile not in DEFAULT_SERVICE_TIME_MS:
             raise ValueError(f"Unknown performance profile: {profile!r}")
         # Values missing from the manifests fall back to the ServiceDefinition defaults.
-        configured = component.model_dump(exclude={"name", "notes"}, exclude_none=True)
+        configured = component.model_dump(
+            include={"kind", "replicas", "cpu_limit_millicores", "memory_limit_mb", "depends_on"},
+            exclude_none=True,
+        )
         services[component.name] = ServiceDefinition(
             **configured,
             service_time_ms=DEFAULT_SERVICE_TIME_MS[profile],
