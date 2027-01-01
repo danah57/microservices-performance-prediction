@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage products | Corner Store</title>
+  <link rel="icon" href="images/2.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="/">Corner Store</a>
+      <nav aria-label="Main">
+        <a href="/">Shop</a>
+        <a href="orders.html">My orders</a>
+        <a href="cart.html">Cart <span id="cart-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p id="message" role="status" hidden></p>
+    <h1>Manage products</h1>
+    <form id="login" class="panel stack" hidden>
+      <label>Admin password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button>Sign in</button>
+    </form>
+    <div id="manager" class="columns with-form" hidden>
+      <section aria-labelledby="list-title">
+        <h2 id="list-title">In the shop</h2>
+        <ul id="list" class="lines"></ul>
+      </section>
+      <form id="editor" class="panel stack">
+        <h2 id="editor-title">Add a product</h2>
+        <img id="preview" class="picture photo" alt="" hidden>
+        <label>Photo <input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <label>Name <input name="name" maxlength="100" required></label>
+        <label>Category <input name="category" maxlength="40" list="category-list" required></label>
+        <datalist id="category-list"></datalist>
+        <label>Price (USD) <input name="price" type="number" min="0.01" max="999999.99" step="0.01" required></label>
+        <label>Description <textarea name="description" rows="4" maxlength="1000" required></textarea></label>
+        <button id="save">Add product</button>
+        <button id="cancel" type="button" class="link" hidden>Cancel editing</button>
+      </form>
+    </div>
+    <p id="signout" hidden><button type="button" class="link">Sign out</button></p>
+    <dialog id="confirm">
+      <form method="dialog">
+        <h2>Remove this product?</h2>
+        <p><strong></strong> will disappear from the shop. Past orders will still show it.</p>
+        <button value="remove">Remove</button>
+        <button value="cancel" class="link">Keep it</button>
+      </form>
+    </dialog>
+  </main>
+  <footer><p>Demo store for testing InfraTwin AI. Payments are simulated and nothing is shipped. <a href="admin.html">Admin</a></p></footer>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: payment
-          image: digital-twin-app:local
+          image: demo-shop:local
           ports:
             - containerPort: 8003
           env:

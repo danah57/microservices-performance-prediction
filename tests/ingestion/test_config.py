@@ -13,6 +13,7 @@ def test_example_system_config_loads() -> None:
     config = load_system_config(ROOT / "examples" / "demo_shop" / "system.yaml")
     assert config.system_name == "demo-shop"
     assert {"catalog", "checkout", "payment", "postgres"} <= set(config.services)
+    assert config.services["catalog"].depends_on == ["postgres"]
     assert config.services["checkout"].depends_on == ["catalog", "payment", "postgres"]
 
 

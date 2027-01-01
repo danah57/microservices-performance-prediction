@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | Corner Store</title>
+  <link rel="icon" href="images/2.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="/">Corner Store</a>
+      <nav aria-label="Main">
+        <a href="/">Shop</a>
+        <a href="orders.html">My orders</a>
+        <a href="cart.html">Cart <span id="cart-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p id="message" role="status" hidden></p>
+    <h1>Checkout</h1>
+    <div class="columns with-summary" id="checkout" hidden>
+      <form id="details">
+        <h2>Delivery details</h2>
+        <label>Full name <input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+        <label>Address <input name="address" autocomplete="street-address" maxlength="200" required></label>
+        <label>City <input name="city" autocomplete="address-level2" maxlength="100" required></label>
+        <p class="muted">Payment is simulated, so no card is needed.</p>
+        <button>Place order</button>
+      </form>
+      <section class="panel receipt" aria-labelledby="summary-title">
+        <h2 id="summary-title">Order summary</h2>
+        <div id="summary"></div>
+      </section>
+    </div>
+  </main>
+  <footer><p>Demo store for testing InfraTwin AI. Payments are simulated and nothing is shipped. <a href="admin.html">Admin</a></p></footer>
+  <script type="module" src="js/checkout.js"></script>
+</body>
+</html>

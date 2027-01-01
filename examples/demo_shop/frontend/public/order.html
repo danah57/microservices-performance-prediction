@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order | Corner Store</title>
+  <link rel="icon" href="images/2.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="/">Corner Store</a>
+      <nav aria-label="Main">
+        <a href="/">Shop</a>
+        <a href="orders.html">My orders</a>
+        <a href="cart.html">Cart <span id="cart-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p id="message" role="status" hidden></p>
+    <div id="order"></div>
+  </main>
+  <footer><p>Demo store for testing InfraTwin AI. Payments are simulated and nothing is shipped. <a href="admin.html">Admin</a></p></footer>
+  <script type="module" src="js/order.js"></script>
+</body>
+</html>

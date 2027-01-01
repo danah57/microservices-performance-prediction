@@ -1,0 +1,50 @@
+# nginx replaces CATALOG_URL and CHECKOUT_URL from the environment at startup.
+limit_req_zone $binary_remote_addr zone=login:1m rate=10r/m;
+
+server {
+    listen 8080;
+    root /usr/share/nginx/html;
+    server_tokens off;
+    # Product photos may be up to 5 MB, plus the other form fields.
+    client_max_body_size 6m;
+    gzip on;
+    gzip_types text/css text/javascript application/javascript application/json image/svg+xml;
+
+    add_header Content-Security-Policy "default-src 'self'; img-src 'self' blob: data:; frame-ancestors 'none'; form-action 'self'; base-uri 'none'" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy same-origin always;
+
+    # Docker's DNS server; looking names up again lets nginx follow restarted containers.
+    resolver 127.0.0.11 valid=5s;
+
+    location / {
+        # Browsers keep a copy but check that it is current.
+        expires -1;
+    }
+
+    location = /healthz {
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    # Slow down password guessing.
+    location = /api/admin/login {
+        limit_req zone=login burst=5 nodelay;
+        limit_req_status 429;
+        set $upstream ${CATALOG_URL};
+        rewrite ^/api(/.*)$ $1 break;
+        proxy_pass $upstream;
+    }
+
+    location ~ ^/api/(products|admin)(/|$) {
+        set $upstream ${CATALOG_URL};
+        rewrite ^/api(/.*)$ $1 break;
+        proxy_pass $upstream;
+    }
+
+    location ~ ^/api/(checkout$|orders/) {
+        set $upstream ${CHECKOUT_URL};
+        rewrite ^/api(/.*)$ $1 break;
+        proxy_pass $upstream;
+    }
+}

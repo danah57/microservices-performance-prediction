@@ -30,9 +30,11 @@ Add `--profile catalog=medium_crud` to choose a performance profile, or `--outpu
 ## Demo environment
 
 ```text
-Locust -> Checkout -> Catalog
-                 \-> Mock Payment
-PostgreSQL (provisioned; persistence integration is a team task)
+Browser -> Frontend (nginx) -> Catalog  -> PostgreSQL (products)
+                            -> Checkout -> Catalog
+                                        -> Mock Payment
+                                        -> PostgreSQL (orders)
+Locust  -> Checkout
 
 FastAPI /metrics -> Prometheus -> Grafana
                     |
@@ -84,7 +86,7 @@ Replace the remote URL with the repository you created. Invite the other four me
 ### 4. Add local environment values
 
 ```bash
-cp .env.example .env
+python scripts/setup_env.py
 ```
 
 Edit `.env` only for local values. Do not commit it. The sample credentials are development-only and must not be used for a remotely exposed environment.
@@ -103,6 +105,7 @@ Open these local URLs:
 
 | Component | URL |
 |---|---|
+| Demo shop | http://localhost:8080 |
 | Catalog API docs | http://localhost:8001/docs |
 | Checkout API docs | http://localhost:8002/docs |
 | Mock Payment API docs | http://localhost:8003/docs |
@@ -121,11 +124,24 @@ curl http://localhost:8002/healthz
 curl http://localhost:8003/healthz
 curl -X POST http://localhost:8002/checkout \
   -H 'Content-Type: application/json' \
-  -d '{"product_id": 1, "quantity": 1}'
+  -d '{"items": [{"product_id": 1, "quantity": 2}], "customer": {"name": "Test", "email": "test@example.com", "address": "1 Test Street", "city": "Cairo"}}'
+python scripts/smoke_test.py
 PYTHONPATH=src python scripts/validate_config.py
 ```
 
-The checkout response contains `persistence: not_implemented_in_scaffold`; that is an explicit reminder that PostgreSQL is provisioned but order persistence still needs implementation.
+The shop has product, cart, checkout, order confirmation, order history and admin pages. The cart and the list of your own orders are kept in the browser; orders are stored in PostgreSQL. There are no user accounts, stock levels or real payments.
+
+The smoke test places an order through the web page's API and checks that it was saved in PostgreSQL.
+
+The `migrate` service applies any new file from `examples/demo_shop/database/migrations/` each time the stack starts. To change the database, add a new numbered file; do not edit one that has already been applied.
+
+#### Managing products
+
+`python scripts/setup_env.py` creates `.env` with a random admin password. Start the stack, open http://localhost:8080/admin.html and sign in with the `ADMIN_PASSWORD` value from `.env`. You can add, edit and remove products, and upload JPEG, PNG or WebP photos of up to 5 MB.
+
+Keep products 1 and 5: the load test and smoke test order them.
+
+The shop is built with production practices, but it is still a test system. Before real customers could use it, it would need HTTPS, a real payment provider, customer accounts, stock control and database backups.
 
 ### 7. Start Locust when you are ready to measure
 
@@ -153,7 +169,7 @@ Use a Python 3.12 environment inside WSL:
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -e '.[dev,ml,dashboard,load]'
+python -m pip install -e '.[dev,ml,dashboard,load,demo]'
 pytest
 ruff check src examples dashboard scripts tests
 ```
@@ -191,13 +207,15 @@ dashboard/                 app.py (static shell), api_client.py*
   views/                   infrastructure.py*, benchmark_twin.py*, simulation.py*,
                            analysis_fixes.py*, business_impact.py*
 examples/demo_shop/        Example client system
+  frontend/                Shop web pages served by nginx
   catalog/ checkout/ payment/   FastAPI services
+  database/                PostgreSQL connection code and migrations
   service_api.py           Their shared health checks and metrics
   system.yaml              System and experiment configuration
   k8s/                     Sample manifests for the parser
   locustfile.py            Checkout load test
 deploy/                    Prometheus and Grafana configuration
-scripts/                   build_twin, validate_config, smoke_test
+scripts/                   setup_env, build_twin, validate_config, smoke_test
 tests/                     Automated tests, grouped by module
 docs/                      Workflow, contracts and five-day plan
 ```
