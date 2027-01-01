@@ -18,7 +18,7 @@ test:
 	pytest
 
 lint:
-	ruff check src apps tests loadtests
+	ruff check src examples dashboard scripts tests
 
 up:
 	docker compose up --build -d

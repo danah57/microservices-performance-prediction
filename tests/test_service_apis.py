@@ -1,8 +1,8 @@
 from fastapi.testclient import TestClient
 
-from apps.catalog.main import app as catalog_app
-from apps.checkout.main import app as checkout_app
-from apps.payment.main import app as payment_app
+from examples.demo_shop.catalog.main import app as catalog_app
+from examples.demo_shop.checkout.main import app as checkout_app
+from examples.demo_shop.payment.main import app as payment_app
 
 
 def test_all_services_expose_health_and_metrics() -> None:

@@ -29,7 +29,7 @@ services:
 
   catalog:
     <<: *app-build
-    command: ["uvicorn", "apps.catalog.main:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "${CATALOG_UVICORN_WORKERS:-1}"]
+    command: ["uvicorn", "examples.demo_shop.catalog.main:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "${CATALOG_UVICORN_WORKERS:-1}"]
     environment:
       SERVICE_NAME: catalog
       CATALOG_DELAY_MS: ${CATALOG_DELAY_MS:-0}
@@ -46,7 +46,7 @@ services:
 
   payment:
     <<: *app-build
-    command: ["uvicorn", "apps.payment.main:app", "--host", "0.0.0.0", "--port", "8003", "--workers", "${PAYMENT_UVICORN_WORKERS:-1}"]
+    command: ["uvicorn", "examples.demo_shop.payment.main:app", "--host", "0.0.0.0", "--port", "8003", "--workers", "${PAYMENT_UVICORN_WORKERS:-1}"]
     environment:
       SERVICE_NAME: payment
       PAYMENT_DELAY_MS: ${PAYMENT_DELAY_MS:-25}
@@ -63,7 +63,7 @@ services:
 
   checkout:
     <<: *app-build
-    command: ["uvicorn", "apps.checkout.main:app", "--host", "0.0.0.0", "--port", "8002", "--workers", "${CHECKOUT_UVICORN_WORKERS:-1}"]
+    command: ["uvicorn", "examples.demo_shop.checkout.main:app", "--host", "0.0.0.0", "--port", "8002", "--workers", "${CHECKOUT_UVICORN_WORKERS:-1}"]
     environment:
       SERVICE_NAME: checkout
       CATALOG_URL: http://catalog:8001
@@ -99,7 +99,7 @@ services:
       - --storage.tsdb.path=/prometheus
       - --storage.tsdb.retention.time=2d
     volumes:
-      - ./configs/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus_data:/prometheus
     ports:
       - "127.0.0.1:9090:9090"
@@ -120,7 +120,7 @@ services:
       GF_USERS_ALLOW_SIGN_UP: "false"
     volumes:
       - grafana_data:/var/lib/grafana
-      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:
@@ -129,7 +129,7 @@ services:
 
   dashboard:
     <<: *app-build
-    command: ["streamlit", "run", "apps/dashboard.py", "--server.address=0.0.0.0", "--server.port=8501", "--browser.gatherUsageStats=false"]
+    command: ["streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0", "--server.port=8501", "--browser.gatherUsageStats=false"]
     environment:
       DASHBOARD_TITLE: Calibrated Digital Twin
     ports:
@@ -141,7 +141,7 @@ services:
   locust:
     <<: *app-build
     profiles: [loadtest]
-    command: ["locust", "-f", "/app/loadtests/locustfile.py", "--host", "http://checkout:8002", "--web-host", "0.0.0.0"]
+    command: ["locust", "-f", "/app/examples/demo_shop/locustfile.py", "--host", "http://checkout:8002", "--web-host", "0.0.0.0"]
     ports:
       - "127.0.0.1:8089:8089"
     depends_on:

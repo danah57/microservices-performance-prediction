@@ -1,0 +1,41 @@
+# Sample input for the Kubernetes parser. Not a complete deployment (no commands or secrets).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+    spec:
+      containers:
+        - name: checkout
+          image: digital-twin-app:local
+          ports:
+            - containerPort: 8002
+          env:
+            - name: CATALOG_URL
+              value: "http://catalog:8001"
+            - name: PAYMENT_URL
+              value: "http://payment:8003"
+            - name: DATABASE_HOST
+              value: "postgres"
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: checkout
+spec:
+  selector:
+    app: checkout
+  ports:
+    - port: 8002

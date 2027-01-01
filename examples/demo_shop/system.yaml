@@ -14,6 +14,8 @@ services:
     connection_pool_size: 10
     timeout_ms: 1000
     service_time_ms: 35.0
+    service_time_source: user_estimate
+    service_time_confidence: low
     depends_on: []
   checkout:
     kind: application
@@ -24,6 +26,8 @@ services:
     connection_pool_size: 5
     timeout_ms: 1000
     service_time_ms: 45.0
+    service_time_source: user_estimate
+    service_time_confidence: low
     depends_on: [catalog, payment, postgres]
   payment:
     kind: application
@@ -34,6 +38,8 @@ services:
     connection_pool_size: 10
     timeout_ms: 1500
     service_time_ms: 25.0
+    service_time_source: user_estimate
+    service_time_confidence: low
     depends_on: []
   postgres:
     kind: database
@@ -44,4 +50,6 @@ services:
     connection_pool_size: 10
     timeout_ms: 1000
     service_time_ms: 12.0
+    service_time_source: user_estimate
+    service_time_confidence: low
     depends_on: []

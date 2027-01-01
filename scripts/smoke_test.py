@@ -5,7 +5,6 @@ import sys
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
-
 CHECKS = {
     "catalog health": ("http://localhost:8001/healthz", None),
     "payment health": ("http://localhost:8003/healthz", None),

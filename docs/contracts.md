@@ -1,10 +1,16 @@
 # Shared contracts (v1)
 
-The canonical Python models are in `src/digital_twin/contracts.py`; the canonical example system is `configs/system.yaml`.
+The canonical Python models are in `src/digital_twin/contracts.py`; the canonical example system is `examples/demo_shop/system.yaml`.
 
 ## System configuration
 
 `SystemConfig` defines the named system, nominal traffic, breaking thresholds, and per-node settings. `depends_on` entries must match keys in `services`. `ServiceDefinition` includes kind, workers, replicas, CPU/memory limits, pool size, timeout, expected service time, and dependencies.
+
+`service_time_source` records where the service time came from (`benchmark`, `monitoring`, `user_estimate` or `default_profile`) and `service_time_confidence` how far to trust it (`high`, `medium` or `low`). Update both whenever the value changes. They default to `default_profile` and `low`.
+
+## Infrastructure ingestion
+
+Parsers return `InfrastructureComponent` objects containing only what the configuration files state. `None` means not specified, and `notes` lists anything the parser could not determine. The twin generator turns them into a `SystemConfig`. Memory values are in MiB.
 
 ## Benchmark dataset
 

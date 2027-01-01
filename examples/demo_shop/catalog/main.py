@@ -3,7 +3,7 @@
 import asyncio
 import os
 
-from digital_twin.service_api import create_service_app
+from examples.demo_shop.service_api import create_service_app
 
 app = create_service_app("catalog")
 

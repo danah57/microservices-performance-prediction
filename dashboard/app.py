@@ -21,4 +21,9 @@ st.markdown(
     "- Grafana: `http://localhost:3000`"
 )
 st.subheader("Experiment contract")
-st.code("training: 1x–3x normal traffic\nvalidation: 4x–5x normal traffic\nbreaking point: p95 > 500 ms OR error rate > 1%", language="text")
+st.code(
+    "training: 1x–3x normal traffic\n"
+    "validation: 4x–5x normal traffic\n"
+    "breaking point: p95 > 500 ms OR error rate > 1%",
+    language="text",
+)

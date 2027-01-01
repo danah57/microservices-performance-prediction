@@ -7,7 +7,7 @@ import httpx
 from fastapi import HTTPException
 from pydantic import BaseModel, Field
 
-from digital_twin.service_api import create_service_app
+from examples.demo_shop.service_api import create_service_app
 
 app = create_service_app("checkout")
 CATALOG_URL = os.getenv("CATALOG_URL", "http://localhost:8001")

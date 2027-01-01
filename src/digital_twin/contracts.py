@@ -27,7 +27,23 @@ class ServiceDefinition(StrictModel):
     connection_pool_size: int = Field(default=10, ge=1)
     timeout_ms: float = Field(default=1000.0, gt=0)
     service_time_ms: float = Field(default=50.0, ge=0)
+    service_time_source: Literal["benchmark", "monitoring", "user_estimate", "default_profile"] = (
+        "default_profile"
+    )
+    service_time_confidence: Literal["high", "medium", "low"] = "low"
     depends_on: list[str] = Field(default_factory=list)
+
+
+class InfrastructureComponent(StrictModel):
+    """What configuration files reveal about a component; None means not specified."""
+
+    name: str = Field(min_length=1)
+    kind: Literal["application", "database"] = "application"
+    replicas: int = Field(default=1, ge=1)
+    cpu_limit_millicores: int | None = Field(default=None, ge=1)
+    memory_limit_mb: int | None = Field(default=None, ge=1)
+    depends_on: list[str] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list)
 
 
 class SystemConfig(StrictModel):
@@ -38,7 +54,7 @@ class SystemConfig(StrictModel):
     services: dict[str, ServiceDefinition] = Field(min_length=1)
 
     @model_validator(mode="after")
-    def validate_dependencies(self) -> "SystemConfig":
+    def validate_dependencies(self) -> SystemConfig:
         declared_services = set(self.services)
         for service_name, service in self.services.items():
             missing = set(service.depends_on) - declared_services
@@ -144,7 +160,7 @@ class FixRecommendation(StrictModel):
     uncertainty_note: str
 
     @model_validator(mode="after")
-    def validate_ranges(self) -> "FixRecommendation":
+    def validate_ranges(self) -> FixRecommendation:
         if self.estimated_cost_high < self.estimated_cost_low:
             raise ValueError("estimated_cost_high must be >= estimated_cost_low")
         if self.estimated_avoided_loss_high < self.estimated_avoided_loss_low:

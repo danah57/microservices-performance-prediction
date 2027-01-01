@@ -3,15 +3,14 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from digital_twin.config import load_system_config
 from digital_twin.contracts import SystemConfig
-
+from digital_twin.ingestion.system_yaml import load_system_config
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_example_system_config_loads() -> None:
-    config = load_system_config(ROOT / "configs" / "system.yaml")
+    config = load_system_config(ROOT / "examples" / "demo_shop" / "system.yaml")
     assert config.system_name == "demo-shop"
     assert {"catalog", "checkout", "payment", "postgres"} <= set(config.services)
     assert config.services["checkout"].depends_on == ["catalog", "payment", "postgres"]

@@ -1,5 +1,5 @@
 from digital_twin.contracts import SimulationRequest
-from digital_twin.simulator import simulate_service
+from digital_twin.simulation.service_queue import simulate_service
 
 
 def test_low_load_has_no_queue_for_capacity_headroom() -> None:
