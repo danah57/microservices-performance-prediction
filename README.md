@@ -1,9 +1,33 @@
-# Calibrated Digital Twin for Online Services
+# InfraTwin AI: Calibrated Digital Twin for Online Services
 
-A MVP that measures a small synthetic e-commerce system, calibrates per-request service costs, simulates overload, validates predictions against held-out load tests, and explains candidate fixes.
+Tests infrastructure before it reaches production. The platform reads a system's configuration, combines it with benchmark measurements to build a digital twin, simulates load and failures, and recommends improvements. A small synthetic shop in `examples/demo_shop/` is the first system under test.
+
+## Platform modules
+
+| Module | Location | Status |
+|---|---|---|
+| 1. Infrastructure ingestion | `src/digital_twin/ingestion/` | Kubernetes YAML and system YAML work; Terraform planned |
+| 2. Digital twin generator | `src/digital_twin/twin/` | Works, using default performance profiles |
+| 3A. Benchmarking | `src/digital_twin/benchmarking/` | CSV writer only; collecting results is planned |
+| 3B. Performance modeling | `src/digital_twin/performance/` | Placeholder profiles; calibration planned |
+| 4. Simulation engine | `src/digital_twin/simulation/` | One service at a time; dependencies and failures planned |
+| 5. Bottleneck analysis and business impact | `src/digital_twin/analysis/` | Planned |
+| 6. Recommendations and what-if | `src/digital_twin/recommendations/` | Planned |
+| 7. Dashboard | `dashboard/` | Static page; views planned |
+| API | `src/digital_twin/api/` | Planned |
+
+### Build a twin from Kubernetes manifests
+
+After `pip install -e .`:
+
+```bash
+python scripts/build_twin.py examples/demo_shop/k8s --name demo-shop --rps 10
+```
+
+Add `--profile catalog=medium_crud` to choose a performance profile, or `--output system.yaml` to save the result. Manifests do not say how fast an application is, so generated service times are placeholders marked `default_profile` with `low` confidence. Values the parser could not determine are printed as notes.
 
 
-## Architecture
+## Demo environment
 
 ```text
 Locust -> Checkout -> Catalog
@@ -12,9 +36,8 @@ PostgreSQL (provisioned; persistence integration is a team task)
 
 FastAPI /metrics -> Prometheus -> Grafana
                     |
-System YAML -> shared contracts -> calibration -> queue simulator
-                                          |               |
-                                          +---- dashboard-+
+Kubernetes YAML -> ingestion -> twin generator -> system YAML -> simulator
+(planned: benchmarks -> calibration -> twin -> analysis -> dashboard)
 ```
 
 ## Windows + WSL2 + Docker Desktop setup
@@ -112,6 +135,16 @@ docker compose --profile loadtest up --build -d locust
 
 Open http://localhost:8089. Start with a very low user count on a laptop. The initial Locust file is a smoke/load-test starting point, not a calibrated benchmark harness. It does not yet emit the proposal's complete normalized dataset.
 
+To test several replicas of a service, use the scaling override, which removes the fixed host ports (Docker Compose 2.24.4 or newer):
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.scale.yml up -d --scale payment=2
+```
+
+Each container runs one Uvicorn worker, because Prometheus would otherwise see only one worker's metrics. Scale with replicas instead. Checkout keeps connections open, so traffic may not be spread perfectly evenly between replicas.
+
+The `*_CPU_MS` settings in `.env` control how much CPU each request uses. This work is synthetic: it exists so the services can reach their limits on a laptop.
+
 ### 8. Run Python checks locally (optional)
 
 Use a Python 3.12 environment inside WSL:
@@ -122,7 +155,7 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e '.[dev,ml,dashboard,load]'
 pytest
-ruff check src apps tests loadtests
+ruff check src examples dashboard scripts tests
 ```
 
 Alternatively, rely on the GitHub Actions workflow for the initial CI checks. The Docker image does not install development-only test tools.
@@ -140,32 +173,40 @@ docker compose down -v              # destructive: also deletes Postgres/Prometh
 ## Repository layout
 
 ```text
-apps/
-  catalog/main.py        Catalog mock API
-  checkout/main.py       Checkout orchestration endpoint
-  payment/main.py        Mock-only payment endpoint
-  dashboard.py           Streamlit dashboard shell
-configs/
-  system.yaml            System-of-record experiment configuration
-  prometheus.yml         Metrics scrape configuration
-grafana/provisioning/    Prometheus datasource provisioning
-loadtests/locustfile.py  Initial checkout load test
-scripts/                 Smoke-test and configuration validation helpers
-src/digital_twin/
-  contracts.py            Shared Pydantic interfaces
-  config.py               YAML loading and validation
-  dataset.py              Validated benchmark CSV writer
-  simulator.py            First service-level SimPy model
-  service_api.py          Common health endpoints and HTTP metrics
-tests/                    Contract, config, and simulator tests
-docs/                     Interface and five-day plan
+src/digital_twin/          The platform (* = planned, description only)
+  contracts.py             Shared Pydantic interfaces between modules
+  ingestion/               kubernetes.py, system_yaml.py
+  twin/                    generator.py, topology.py*
+  benchmarking/            dataset.py, runner.py*, prometheus.py*, validation.py*
+  performance/             profiles.py, calibration.py*, accuracy.py*
+  simulation/              service_queue.py, scenarios.py*, multi_service.py*, capacity.py*
+  analysis/                bottlenecks.py*, business_impact.py*
+    ml/                    dataset.py*, preprocessing.py*, performance_predictor.py*,
+                           anomaly_detector.py*, evaluation.py*, model_manager.py*
+  recommendations/         fixes.py*, what_if.py*
+  api/                     main.py*, storage.py*
+    routes/                infrastructure.py*, twins.py*, benchmarks.py*, simulations.py*,
+                           analysis.py*, recommendations.py*
+dashboard/                 app.py (static shell), api_client.py*
+  views/                   infrastructure.py*, benchmark_twin.py*, simulation.py*,
+                           analysis_fixes.py*, business_impact.py*
+examples/demo_shop/        Example client system
+  catalog/ checkout/ payment/   FastAPI services
+  service_api.py           Their shared health checks and metrics
+  system.yaml              System and experiment configuration
+  k8s/                     Sample manifests for the parser
+  locustfile.py            Checkout load test
+deploy/                    Prometheus and Grafana configuration
+scripts/                   build_twin, validate_config, smoke_test
+tests/                     Automated tests, grouped by module
+docs/                      Workflow, contracts and five-day plan
 ```
 
 ## Working rules for the first five days
 
 1. Agree on contracts before changing them. `docs/contracts.md` is the shared reference.
 2. Start with checkout-only calibration and validation before claiming whole-shop accuracy.
-3. Keep 1x–3x training data separate from 4x/5x validation data.
+3. Keep 1x–3x training data separate from 4x–6x validation data.
 4. Record misses, reject runs with achieved load more than 5% below target unless justified, and keep machine/configuration metadata with every run.
 5. Use measured evidence for root causes and money estimates. Treat financial figures as editable estimates with visible assumptions, never promises.
 6. Read `CONTRIBUTING.md` and `docs/five-day-plan.md` before splitting work.

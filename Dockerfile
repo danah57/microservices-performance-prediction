@@ -8,9 +8,8 @@ WORKDIR /app
 
 COPY pyproject.toml README.md ./
 COPY src/ ./src/
-COPY apps/ ./apps/
-COPY configs/ ./configs/
-COPY loadtests/ ./loadtests/
+COPY examples/ ./examples/
+COPY dashboard/ ./dashboard/
 
 RUN python -m pip install --no-cache-dir ".[ml,dashboard,load]"
 

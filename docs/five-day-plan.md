@@ -1,35 +1,42 @@
 # Five-day MVP plan
 
-## Day 1 — Foundations
-- All members: agree on config, dataset columns, thresholds, contracts, and ownership.
-- Member 1: build/run three mock services and PostgreSQL using Compose.
-- Member 2: verify service metrics and a first Locust run.
-- Member 3: validate the config and run the single-service simulation contract.
-- Member 4: define anomaly evidence and fix-recommendation contract.
-- Member 5: enable CI, tests, and an initial dashboard shell.
+The goal is one complete working scenario:
 
-**Gate:** clean checkout can start the app; `/checkout` works; config validates; shared contracts are merged.
+**Upload YAML -> Benchmark -> Calibrate -> Simulate -> Identify bottleneck -> Recommend fix -> Compare before and after**
 
-## Day 2 — Measure
-- Generate baseline runs and check achieved traffic, latency, errors, and resource metrics.
-- Freeze the dataset schema and write a clean run-table output.
-- Extend the simulator with measured service times and timeout assumptions.
+Everything else is secondary until this works reliably. See `docs/workflow.md` for the stages, `docs/contracts.md` for module interfaces and `CONTRIBUTING.md` for file ownership.
 
-**Gate:** one valid end-to-end benchmark row per service/scenario/repeat is produced reproducibly.
+## Day 1: everyone
+- Agree on the shared contracts, interfaces and repository structure.
+- Start the full stack in Docker and confirm that Prometheus reports CPU and memory for each service.
+- Create the five role branches from the same commit.
 
-## Day 3 — Checkout proof
-- Train calibration baselines using only 1x–3x data.
-- Validate against held-out 4x/5x runs.
-- Record errors and decide whether to expand or reduce scope.
+**Gate:** a clean checkout starts, `/checkout` works, and everyone has agreed to the contracts.
 
-**Gate:** predicted-vs-observed report exists, even if accuracy misses the targets.
+## Days 2 and 3: role work
 
-## Day 4 — Whole-shop slice
-- Add the remaining services to simulation, the five proposal scenarios, an evidence-based diagnosis, and a dashboard scenario comparison.
+| Role | Day 2: build | Day 3: complete and connect |
+|---|---|---|
+| 1. Platform and DevOps | Validate the existing demo shop in Docker, including replicas; topology; clear parser errors | User-supplied dependencies, business impact, API service in Docker Compose, image build in CI |
+| 2. Benchmark and calibration | Locust runner, Prometheus collection, record validation | Run real benchmarks, calibrate, compare the twin with held-out runs |
+| 3. Simulation | Multi-service engine with separate CPU and waiting time | Use calibrated values; failures, spikes and maximum safe traffic |
+| 4. ML and AIOps | Bottleneck analysis, ML data pipeline | Fixes and what-if first; then train and evaluate models, anomaly detection |
+| 5. API and dashboard | API foundation, dashboard structure, infrastructure page | Connect the remaining pages to the API |
 
-**Gate:** at least baseline plus one candidate fix can be run and compared end-to-end.
+**Day 2 gate:** one benchmark run produces valid records from real measurements.
 
-## Day 5 — Proof and demo
-- Run integration/regression tests, compute accuracy metrics, document limits, make setup reproducible, and prepare the live demo.
+**Day 3 gate:** simulated and measured p95 are compared on held-out 40-60 RPS runs, even if accuracy misses the target.
 
-**Gate:** a teammate can reproduce the main experiment from a clean checkout. The 105-run matrix is attempted only if the core test is stable and test time remains.
+## Day 4: everyone
+- Merge in role order, 1 to 5, and run the complete workflow.
+
+**Gate:** baseline and one proposed fix can be compared from the dashboard.
+
+## Day 5: everyone
+- Run end-to-end tests, validate predictions, fix integration issues, document limits and rehearse the live demo.
+
+**Gate:** a teammate can reproduce the demo from a clean checkout.
+
+## If time runs short
+
+Cut anomaly detection first, then ML prediction, then extra dashboard content. Keep every step of the scenario above.

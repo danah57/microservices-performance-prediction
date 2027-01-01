@@ -1,0 +1,37 @@
+# Sample input for the Kubernetes parser. Not a complete deployment (no commands or secrets).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payment
+  template:
+    metadata:
+      labels:
+        app: payment
+    spec:
+      containers:
+        - name: payment
+          image: digital-twin-app:local
+          ports:
+            - containerPort: 8003
+          env:
+            - name: PAYMENT_DELAY_MS
+              value: "25"
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment
+spec:
+  selector:
+    app: payment
+  ports:
+    - port: 8003
