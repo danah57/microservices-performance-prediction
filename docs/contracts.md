@@ -8,6 +8,8 @@ The canonical Python models are in `src/digital_twin/contracts.py`; the canonica
 
 `service_time_source` records where the service time came from (`benchmark`, `monitoring`, `user_estimate` or `default_profile`) and `service_time_confidence` how far to trust it (`high`, `medium` or `low`). Update both whenever the value changes. They default to `default_profile` and `low`.
 
+`timeout_ms` is how long a caller waits for this service before giving up. In the demo shop, Checkout waits 2 s for Catalog and Payment, and services wait 2 s for `postgres`. The shop applies the limit to each step, such as connecting or waiting for a reply, so a whole call can take a little longer. Checkout's own value is an assumption, because load tests set no limit.
+
 ## Infrastructure ingestion
 
 Parsers return `InfrastructureComponent` objects containing only what the configuration files state. `None` means not specified, and `notes` lists anything the parser could not determine. The twin generator turns them into a `SystemConfig`. Memory values are in MiB.
@@ -18,13 +20,14 @@ One `BenchmarkRecord` is one **service × load level × scenario × repeat**. Th
 
 ## Module interfaces
 
-These are the agreed entry points. Each owner implements theirs with this signature, so other roles can test against a fake until it is merged. Only the first two exist today.
+These are the agreed entry points. Each owner implements theirs with this signature, so other roles can test against a fake until it is merged. Role 1's ingestion and twin functions exist today.
 
 | Role | Function | Returns |
 |---|---|---|
 | 1 | `ingestion.kubernetes.load_kubernetes_manifests(path)` | `list[InfrastructureComponent]` |
 | 1 | `twin.generator.generate_twin(system_name, normal_traffic_rps, components, profiles)` | `SystemConfig` |
 | 1 | `twin.topology.build_topology(system_name, components)` | `Topology` |
+| 1 | `twin.topology.load_call_map(path, topology)` | `CallMap`, see `docs/topology.md` |
 | 2 | `benchmarking.runner.run_benchmark(system, load_multipliers, repeats)` | `list[BenchmarkRecord]` |
 | 2 | `performance.calibration.calibrate(system, records)` | `CalibrationReport` |
 | 2 | `performance.calibration.apply_calibration(system, report)` | `SystemConfig` |

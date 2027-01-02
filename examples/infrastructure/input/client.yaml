@@ -1,0 +1,7 @@
+application:
+  name: example
+  description: Example inputs for parser inspection only
+workload_profile:
+  expected_rps: 20
+  peak_rps: 60
+  traffic_pattern: burst

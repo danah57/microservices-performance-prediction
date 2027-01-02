@@ -6,15 +6,59 @@ Tests infrastructure before it reaches production. The platform reads a system's
 
 | Module | Location | Status |
 |---|---|---|
-| 1. Infrastructure ingestion | `src/digital_twin/ingestion/` | Kubernetes YAML and system YAML work; Terraform planned |
+| 1. Infrastructure ingestion | `src/digital_twin/ingestion/` | Kubernetes and Compose with optional Dockerfile and environment metadata |
 | 2. Digital twin generator | `src/digital_twin/twin/` | Works, using default performance profiles |
 | 3A. Benchmarking | `src/digital_twin/benchmarking/` | CSV writer only; collecting results is planned |
 | 3B. Performance modeling | `src/digital_twin/performance/` | Placeholder profiles; calibration planned |
 | 4. Simulation engine | `src/digital_twin/simulation/` | One service at a time; dependencies and failures planned |
 | 5. Bottleneck analysis and business impact | `src/digital_twin/analysis/` | Planned |
 | 6. Recommendations and what-if | `src/digital_twin/recommendations/` | Planned |
-| 7. Dashboard | `dashboard/` | Streamlit overview and infrastructure upload/parser; other pages use illustrative demo data |
+| 7. Dashboard | `dashboard/` | Multi-page Streamlit UI; infrastructure import and JSON export work, other views use illustrative demo data |
 | API | `src/digital_twin/api/` | Planned |
+
+### Parse infrastructure into JSON
+
+Open [Import infrastructure](http://localhost:8501) and select **Infrastructure files**.
+Upload Kubernetes YAML or Compose, optionally with Dockerfiles, environment references
+and client profiles. Download the inventory as `infrastructure.json`. A Dockerfile alone
+produces metadata and an invalid deployment report.
+
+```bash
+python -m digital_twin.ingestion.parser_service examples/infrastructure/input --name example --output infrastructure.json
+```
+
+See the [parser guide](docs/infrastructure-parser.md), [sample JSON](examples/infrastructure/normalized.json)
+and [JSON Schema](docs/infrastructure.schema.json). Quantitative performance remains
+unknown without client profiles. No uploaded code runs.
+
+### Legacy twin configuration
+
+The separate legacy command below adds assumed performance values. Its Dockerfile
+mode produces a single-service estimate and does not validate deployment readiness.
+
+From the project root after `pip install -e .`:
+
+```bash
+python scripts/build_twin.py Dockerfile --target shop --name demo-shop --rps 10 --show-steps
+python scripts/build_twin.py examples/demo_shop/k8s --name demo-shop --rps 10 --show-steps
+```
+
+`--show-steps` prints the parser result to stderr and the twin to stdout. With
+`--output system.yaml`, the file contains only the validated twin and both steps
+appear on stderr. The default CLI output remains a reusable YAML document.
+
+The CLI detects Dockerfile, Dockerfile.* and *.dockerfile filenames. For another
+name use `--format dockerfile`. The last build stage is selected unless you specify
+`--target`. Use `--service checkout` to override the stage name or the fallback
+`app`. The parser follows named FROM stages, records the base image, literal EXPOSE
+ports and CMD/ENTRYPOINT presence, and skips command arguments and ENV values.
+It does not expand variables, inspect image contents, or support heredocs and
+backtick continuations. Docker Compose files are a separate format.
+
+A Dockerfile describes a build. It cannot establish the deployed service graph.
+For this input, one replica, 1000 millicores and 512 MB are defaults. Empty
+dependencies mean unknown. Use deployment manifests for configured resources
+and dependency evidence. Benchmark the service before relying on service times.
 
 ### Build a twin from Kubernetes manifests
 
@@ -199,7 +243,7 @@ docker compose down -v              # destructive: also deletes Postgres/Prometh
 src/digital_twin/          The platform (* = planned, description only)
   contracts.py             Shared Pydantic interfaces between modules
   ingestion/               kubernetes.py, system_yaml.py
-  twin/                    generator.py, topology.py*
+  twin/                    generator.py, topology.py
   benchmarking/            dataset.py, runner.py*, prometheus.py*, validation.py*
   performance/             profiles.py, calibration.py*, accuracy.py*
   simulation/              service_queue.py, scenarios.py*, multi_service.py*, capacity.py*
@@ -211,8 +255,8 @@ src/digital_twin/          The platform (* = planned, description only)
     routes/                infrastructure.py*, twins.py*, benchmarks.py*, simulations.py*,
                            analysis.py*, recommendations.py*
 dashboard/                 app.py, api_client.py*
+  assets/                  Streamlit dashboard stylesheet
   components/              Shared dashboard UI and stylesheet loader
-  services/                infrastructure_parser.py (Kubernetes, Compose, Dockerfile uploads)
   views/                   overview.py, infrastructure.py, benchmark_twin.py,
                            simulation.py, analysis_fixes.py, business_impact.py
 examples/demo_shop/        Example client system
@@ -221,12 +265,13 @@ examples/demo_shop/        Example client system
   database/                PostgreSQL connection code and migrations
   service_api.py           Their shared health checks and metrics
   system.yaml              System and experiment configuration
+  calls.yaml               Calls each request makes between services
   k8s/                     Sample manifests for the parser
   locustfile.py            Checkout load test
 deploy/                    Prometheus and Grafana configuration
 scripts/                   setup_env, build_twin, validate_config, smoke_test
 tests/                     Automated tests, grouped by module
-docs/                      Workflow, contracts and five-day plan
+docs/                      Workflow, contracts, topology and five-day plan
 ```
 
 ## Working rules for the first five days

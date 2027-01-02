@@ -19,9 +19,24 @@ st.sidebar.title("🏗️ InfraTwin AI")
 st.sidebar.caption("Calibrated Infrastructure Digital Twin")
 st.sidebar.divider()
 st.sidebar.info(
-    "Infrastructure uploads are parsed locally. Benchmark, simulation, "
-    "analysis, and business figures are illustrative demo data."
+    "Infrastructure import and JSON export are available. "
+    "Benchmark, simulation, analysis, and business views use illustrative demo data."
 )
+
+with st.sidebar.expander("Local services and experiment settings"):
+    st.markdown(
+        "- Catalog API: http://localhost:8001/docs\n"
+        "- Checkout API: http://localhost:8002/docs\n"
+        "- Mock payment API: http://localhost:8003/docs\n"
+        "- Prometheus: http://localhost:9090\n"
+        "- Grafana: http://localhost:3000"
+    )
+    st.code(
+        "training: 1x-3x normal traffic\n"
+        "validation: 4x-6x normal traffic\n"
+        "breaking point: p95 > 500 ms OR error rate > 1%",
+        language="text",
+    )
 
 pages = [
     st.Page(DASHBOARD_DIR / "views" / "overview.py", title="Overview", icon="🏠", default=True),
