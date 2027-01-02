@@ -1,0 +1,10 @@
+apiVersion: 1
+
+providers:
+  - name: InfraTwin
+    type: file
+    updateIntervalSeconds: 10
+    # Edit the JSON file, not the page: Grafana cannot save changes back to it.
+    allowUiUpdates: false
+    options:
+      path: /etc/grafana/provisioning/dashboards

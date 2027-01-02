@@ -116,6 +116,8 @@ Open these local URLs:
 
 Local Grafana credentials in this scaffold are `admin` / `local-admin-change-me`. Keep the ports bound to localhost and change the password if the environment is shared.
 
+In Grafana, open **Dashboards > Demo shop load test** to watch traffic, response time, errors and CPU for each service during a load test. To change the charts, edit `deploy/grafana/provisioning/dashboards/demo-shop.json`.
+
 ### 6. Verify the service flow
 
 ```bash
