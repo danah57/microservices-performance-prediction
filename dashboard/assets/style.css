@@ -1,0 +1,118 @@
+
+/* Main application */
+.stApp {
+    background-color: #F4F7FB;
+    color: #172B4D;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* Main content */
+.main .block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* All text */
+.stApp,
+.stApp p,
+.stApp span,
+.stApp label,
+.stMarkdown,
+.stMarkdown p,
+.stMarkdown h1,
+.stMarkdown h2,
+.stMarkdown h3 {
+    color: #172B4D;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background-color: #FFFFFF;
+    border-right: 1px solid #E2E8F0;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #172B4D;
+}
+
+/* Sidebar navigation */
+section[data-testid="stSidebar"] button {
+    border-radius: 8px;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #172B4D !important;
+    font-weight: 700 !important;
+}
+
+/* Metric cards */
+div[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+div[data-testid="stMetricLabel"] {
+    color: #64748B !important;
+}
+
+div[data-testid="stMetricValue"] {
+    color: #172B4D !important;
+    font-weight: 700;
+}
+
+/* Buttons */
+.stButton > button {
+    background-color: #2563EB;
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1.2rem;
+    font-weight: 600;
+}
+
+.stButton > button:hover {
+    background-color: #1D4ED8;
+    color: #FFFFFF !important;
+}
+
+/* File uploader */
+div[data-testid="stFileUploader"] {
+    background-color: #FFFFFF;
+    border: 1px dashed #94A3B8;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+/* Dataframes and tables */
+div[data-testid="stDataFrame"] {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+/* Input fields */
+.stTextInput input,
+.stNumberInput input,
+.stSelectbox div[data-baseweb="select"] {
+    background-color: #FFFFFF;
+    color: #172B4D;
+}
+
+/* Dividers */
+hr {
+    border-color: #E2E8F0;
+}
+
+/* Muted descriptions */
+.muted-text {
+    color: #64748B !important;
+    font-size: 15px;
+}
+
+/* Info and status messages */
+div[data-testid="stAlert"] {
+    border-radius: 10px;
+}

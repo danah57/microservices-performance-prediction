@@ -1,1 +1,1 @@
-"""Dashboard sections, one file per section (planned)."""
+"""Streamlit page modules for the dashboard."""

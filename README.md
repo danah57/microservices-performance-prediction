@@ -13,7 +13,7 @@ Tests infrastructure before it reaches production. The platform reads a system's
 | 4. Simulation engine | `src/digital_twin/simulation/` | One service at a time; dependencies and failures planned |
 | 5. Bottleneck analysis and business impact | `src/digital_twin/analysis/` | Planned |
 | 6. Recommendations and what-if | `src/digital_twin/recommendations/` | Planned |
-| 7. Dashboard | `dashboard/` | Static page; views planned |
+| 7. Dashboard | `dashboard/` | Streamlit overview and infrastructure upload/parser; other pages use illustrative demo data |
 | API | `src/digital_twin/api/` | Planned |
 
 ### Build a twin from Kubernetes manifests
@@ -109,7 +109,7 @@ Open these local URLs:
 | Catalog API docs | http://localhost:8001/docs |
 | Checkout API docs | http://localhost:8002/docs |
 | Mock Payment API docs | http://localhost:8003/docs |
-| Dashboard shell | http://localhost:8501 |
+| InfraTwin dashboard | http://localhost:8501 |
 | Prometheus | http://localhost:9090 |
 | Grafana | http://localhost:3000 |
 | PostgreSQL | `localhost:5432` |
@@ -210,9 +210,11 @@ src/digital_twin/          The platform (* = planned, description only)
   api/                     main.py*, storage.py*
     routes/                infrastructure.py*, twins.py*, benchmarks.py*, simulations.py*,
                            analysis.py*, recommendations.py*
-dashboard/                 app.py (static shell), api_client.py*
-  views/                   infrastructure.py*, benchmark_twin.py*, simulation.py*,
-                           analysis_fixes.py*, business_impact.py*
+dashboard/                 app.py, api_client.py*
+  components/              Shared dashboard UI and stylesheet loader
+  services/                infrastructure_parser.py (Kubernetes, Compose, Dockerfile uploads)
+  views/                   overview.py, infrastructure.py, benchmark_twin.py,
+                           simulation.py, analysis_fixes.py, business_impact.py
 examples/demo_shop/        Example client system
   frontend/                Shop web pages served by nginx
   catalog/ checkout/ payment/   FastAPI services

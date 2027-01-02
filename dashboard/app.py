@@ -1,29 +1,42 @@
-"""Initial dashboard shell. Scenario controls and comparison charts are Day 4 work."""
-
 import os
+from pathlib import Path
 
 import streamlit as st
+from components.ui import load_css
 
-st.set_page_config(page_title="Calibrated Digital Twin", layout="wide")
-st.title(os.getenv("DASHBOARD_TITLE", "Calibrated Digital Twin"))
-st.caption("Five-day MVP · synthetic demo shop · local environment")
+DASHBOARD_DIR = Path(__file__).resolve().parent
 
-st.info(
-    "This is the dashboard shell. The validated experiment, simulator outputs, and scenario "
-    "comparison views will be connected as the shared contracts are implemented."
+st.set_page_config(
+    page_title=os.getenv("DASHBOARD_TITLE", "InfraTwin AI"),
+    page_icon="🏗️",
+    layout="wide",
+    initial_sidebar_state="expanded",
 )
-st.subheader("Local services")
-st.markdown(
-    "- Catalog API: `http://localhost:8001/docs`\n"
-    "- Checkout API: `http://localhost:8002/docs`\n"
-    "- Mock payment API: `http://localhost:8003/docs`\n"
-    "- Prometheus: `http://localhost:9090`\n"
-    "- Grafana: `http://localhost:3000`"
+
+load_css()
+
+st.sidebar.title("🏗️ InfraTwin AI")
+st.sidebar.caption("Calibrated Infrastructure Digital Twin")
+st.sidebar.divider()
+st.sidebar.info(
+    "Infrastructure uploads are parsed locally. Benchmark, simulation, "
+    "analysis, and business figures are illustrative demo data."
 )
-st.subheader("Experiment contract")
-st.code(
-    "training: 1x–3x normal traffic\n"
-    "validation: 4x–6x normal traffic\n"
-    "breaking point: p95 > 500 ms OR error rate > 1%",
-    language="text",
+
+pages = [
+    st.Page(DASHBOARD_DIR / "views" / "overview.py", title="Overview", icon="🏠", default=True),
+    st.Page(DASHBOARD_DIR / "views" / "infrastructure.py", title="Infrastructure", icon="🏗️"),
+    st.Page(DASHBOARD_DIR / "views" / "benchmark_twin.py", title="Benchmark & Twin", icon="📊"),
+    st.Page(DASHBOARD_DIR / "views" / "simulation.py", title="Simulation", icon="🧪"),
+    st.Page(DASHBOARD_DIR / "views" / "analysis_fixes.py", title="Analysis & Fixes", icon="🤖"),
+    st.Page(DASHBOARD_DIR / "views" / "business_impact.py", title="Business Impact", icon="💼"),
+]
+
+navigation = st.navigation(
+    {
+        "MAIN": [pages[0]],
+        "PLATFORM": pages[1:5],
+        "BUSINESS": [pages[5]],
+    }
 )
+navigation.run()
