@@ -18,13 +18,14 @@ One `BenchmarkRecord` is one **service × load level × scenario × repeat**. Th
 
 ## Module interfaces
 
-These are the agreed entry points. Each owner implements theirs with this signature, so other roles can test against a fake until it is merged. Only the first two exist today.
+These are the agreed entry points. Each owner implements theirs with this signature, so other roles can test against a fake until it is merged. Role 1's ingestion and twin functions exist today.
 
 | Role | Function | Returns |
 |---|---|---|
 | 1 | `ingestion.kubernetes.load_kubernetes_manifests(path)` | `list[InfrastructureComponent]` |
 | 1 | `twin.generator.generate_twin(system_name, normal_traffic_rps, components, profiles)` | `SystemConfig` |
 | 1 | `twin.topology.build_topology(system_name, components)` | `Topology` |
+| 1 | `twin.topology.load_call_map(path, topology)` | `CallMap`, see `docs/topology.md` |
 | 2 | `benchmarking.runner.run_benchmark(system, load_multipliers, repeats)` | `list[BenchmarkRecord]` |
 | 2 | `performance.calibration.calibrate(system, records)` | `CalibrationReport` |
 | 2 | `performance.calibration.apply_calibration(system, report)` | `SystemConfig` |

@@ -199,7 +199,7 @@ docker compose down -v              # destructive: also deletes Postgres/Prometh
 src/digital_twin/          The platform (* = planned, description only)
   contracts.py             Shared Pydantic interfaces between modules
   ingestion/               kubernetes.py, system_yaml.py
-  twin/                    generator.py, topology.py*
+  twin/                    generator.py, topology.py
   benchmarking/            dataset.py, runner.py*, prometheus.py*, validation.py*
   performance/             profiles.py, calibration.py*, accuracy.py*
   simulation/              service_queue.py, scenarios.py*, multi_service.py*, capacity.py*
@@ -219,12 +219,13 @@ examples/demo_shop/        Example client system
   database/                PostgreSQL connection code and migrations
   service_api.py           Their shared health checks and metrics
   system.yaml              System and experiment configuration
+  calls.yaml               Calls each request makes between services
   k8s/                     Sample manifests for the parser
   locustfile.py            Checkout load test
 deploy/                    Prometheus and Grafana configuration
 scripts/                   setup_env, build_twin, validate_config, smoke_test
 tests/                     Automated tests, grouped by module
-docs/                      Workflow, contracts and five-day plan
+docs/                      Workflow, contracts, topology and five-day plan
 ```
 
 ## Working rules for the first five days
