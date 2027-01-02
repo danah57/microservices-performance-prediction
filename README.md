@@ -6,15 +6,59 @@ Tests infrastructure before it reaches production. The platform reads a system's
 
 | Module | Location | Status |
 |---|---|---|
-| 1. Infrastructure ingestion | `src/digital_twin/ingestion/` | Kubernetes YAML and system YAML work; Terraform planned |
+| 1. Infrastructure ingestion | `src/digital_twin/ingestion/` | Kubernetes and Compose with optional Dockerfile and environment metadata |
 | 2. Digital twin generator | `src/digital_twin/twin/` | Works, using default performance profiles |
 | 3A. Benchmarking | `src/digital_twin/benchmarking/` | CSV writer only; collecting results is planned |
 | 3B. Performance modeling | `src/digital_twin/performance/` | Placeholder profiles; calibration planned |
 | 4. Simulation engine | `src/digital_twin/simulation/` | One service at a time; dependencies and failures planned |
 | 5. Bottleneck analysis and business impact | `src/digital_twin/analysis/` | Planned |
 | 6. Recommendations and what-if | `src/digital_twin/recommendations/` | Planned |
-| 7. Dashboard | `dashboard/` | Static page; views planned |
+| 7. Dashboard | `dashboard/` | Infrastructure import and JSON export work; analysis views planned |
 | API | `src/digital_twin/api/` | Planned |
+
+### Parse infrastructure into JSON
+
+Open [Import infrastructure](http://localhost:8501) and select **Infrastructure files**.
+Upload Kubernetes YAML or Compose, optionally with Dockerfiles, environment references
+and client profiles. Download the inventory as `infrastructure.json`. A Dockerfile alone
+produces metadata and an invalid deployment report.
+
+```bash
+python -m digital_twin.ingestion.parser_service examples/infrastructure/input --name example --output infrastructure.json
+```
+
+See the [parser guide](docs/infrastructure-parser.md), [sample JSON](examples/infrastructure/normalized.json)
+and [JSON Schema](docs/infrastructure.schema.json). Quantitative performance remains
+unknown without client profiles. No uploaded code runs.
+
+### Legacy twin configuration
+
+The separate legacy command below adds assumed performance values. Its Dockerfile
+mode produces a single-service estimate and does not validate deployment readiness.
+
+From the project root after `pip install -e .`:
+
+```bash
+python scripts/build_twin.py Dockerfile --target shop --name demo-shop --rps 10 --show-steps
+python scripts/build_twin.py examples/demo_shop/k8s --name demo-shop --rps 10 --show-steps
+```
+
+`--show-steps` prints the parser result to stderr and the twin to stdout. With
+`--output system.yaml`, the file contains only the validated twin and both steps
+appear on stderr. The default CLI output remains a reusable YAML document.
+
+The CLI detects Dockerfile, Dockerfile.* and *.dockerfile filenames. For another
+name use `--format dockerfile`. The last build stage is selected unless you specify
+`--target`. Use `--service checkout` to override the stage name or the fallback
+`app`. The parser follows named FROM stages, records the base image, literal EXPOSE
+ports and CMD/ENTRYPOINT presence, and skips command arguments and ENV values.
+It does not expand variables, inspect image contents, or support heredocs and
+backtick continuations. Docker Compose files are a separate format.
+
+A Dockerfile describes a build. It cannot establish the deployed service graph.
+For this input, one replica, 1000 millicores and 512 MB are defaults. Empty
+dependencies mean unknown. Use deployment manifests for configured resources
+and dependency evidence. Benchmark the service before relying on service times.
 
 ### Build a twin from Kubernetes manifests
 
@@ -109,7 +153,7 @@ Open these local URLs:
 | Catalog API docs | http://localhost:8001/docs |
 | Checkout API docs | http://localhost:8002/docs |
 | Mock Payment API docs | http://localhost:8003/docs |
-| Dashboard shell | http://localhost:8501 |
+| Infrastructure importer | http://localhost:8501 |
 | Prometheus | http://localhost:9090 |
 | Grafana | http://localhost:3000 |
 | PostgreSQL | `localhost:5432` |

@@ -1,0 +1,2936 @@
+{
+  "schema_version": "1.0",
+  "infrastructure_id": "ab80bc6d-5f41-560b-bb52-e0cba4135511",
+  "name": "example",
+  "source_files": [
+    ".env.example",
+    "Dockerfile",
+    "client.yaml",
+    "cluster.yaml",
+    "compose.yaml"
+  ],
+  "components": [
+    {
+      "id": "k8s:default:Deployment:api",
+      "source_metadata": {
+        "source_file": "cluster.yaml",
+        "resource_kind": "Deployment",
+        "resource_name": "api",
+        "property_path": "$",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      },
+      "property_sources": {
+        "namespace": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "metadata.namespace",
+          "discovery_method": "defaulted",
+          "confidence": "low"
+        },
+        "ports[0].protocol": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec.template.spec.containers[0].ports[0].protocol",
+          "discovery_method": "defaulted",
+          "confidence": "low"
+        },
+        "image": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec.template.spec.containers[0].image",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "entrypoint": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec.template.spec.containers[0].command",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "environment": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec.template.spec.containers[0]",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "ports": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec.template.spec.containers[0].ports",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "healthcheck": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec.template.spec.containers[0]",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "resources": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec.template.spec.containers[0].resources",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "healthcheck.readinessProbe": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec.template.spec.containers[0].readinessProbe",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "replicas": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec.replicas",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "platform_specific_config": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "scaling": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "HorizontalPodAutoscaler",
+          "resource_name": "api-scale",
+          "property_path": "spec",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "replicas.minimum": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "HorizontalPodAutoscaler",
+          "resource_name": "api-scale",
+          "property_path": "spec.minReplicas",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "replicas.maximum": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "HorizontalPodAutoscaler",
+          "resource_name": "api-scale",
+          "property_path": "spec.maxReplicas",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "resources.requests.cpu_millicores": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec.template.spec.containers[0].resources.requests.cpu",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "resources.requests.memory_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec.template.spec.containers[0].resources.requests.memory",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "resources.limits.cpu_millicores": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec.template.spec.containers[0].resources.limits.cpu",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "resources.limits.memory_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec.template.spec.containers[0].resources.limits.memory",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "type": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec.template.spec.containers[0].image",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "name": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "metadata.name",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "replicas.desired": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "spec.replicas",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "id": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "platform": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "build": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "volumes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "networks": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "command": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "restart_policy": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "availability": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.storage_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.storage_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Deployment",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        }
+      },
+      "name": "api",
+      "type": "backend",
+      "platform": "kubernetes",
+      "image": "example/api:1",
+      "build": null,
+      "replicas": {
+        "desired": 2,
+        "minimum": 2,
+        "maximum": 6
+      },
+      "ports": [
+        {
+          "target": 8080,
+          "name": null,
+          "published": null,
+          "protocol": "tcp"
+        }
+      ],
+      "resources": {
+        "limits": {
+          "cpu_millicores": 1000.0,
+          "memory_bytes": 536870912,
+          "storage_bytes": null
+        },
+        "requests": {
+          "cpu_millicores": 250.0,
+          "memory_bytes": 134217728,
+          "storage_bytes": null
+        }
+      },
+      "environment": [
+        {
+          "name": "DB_HOST",
+          "references": [],
+          "property_path": "spec.template.spec.containers[0].env[0]"
+        },
+        {
+          "name": "DB_PASSWORD",
+          "references": [],
+          "property_path": "spec.template.spec.containers[0].env[1]",
+          "secretKeyRef": {
+            "name": "test-db",
+            "key": "password"
+          }
+        },
+        {
+          "configMapRef": {
+            "name": "settings"
+          },
+          "prefix": null
+        }
+      ],
+      "healthcheck": {
+        "readinessProbe": {
+          "httpGet": {
+            "path": "/ready",
+            "port": 8080
+          }
+        }
+      },
+      "volumes": [],
+      "networks": [],
+      "command": null,
+      "entrypoint": [
+        "python",
+        "server.py"
+      ],
+      "restart_policy": null,
+      "scaling": {
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "api"
+        },
+        "minReplicas": 2,
+        "maxReplicas": 6
+      },
+      "availability": null,
+      "platform_specific_config": {
+        "labels": {
+          "app": "api"
+        },
+        "container_name": "api",
+        "sidecars": [],
+        "pod_volumes": [],
+        "init_containers": [],
+        "service_name": null,
+        "claim_templates": [],
+        "namespace": "default"
+      }
+    },
+    {
+      "id": "k8s:default:Service:api",
+      "source_metadata": {
+        "source_file": "cluster.yaml",
+        "resource_kind": "Service",
+        "resource_name": "api",
+        "property_path": "$",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      },
+      "property_sources": {
+        "namespace": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "metadata.namespace",
+          "discovery_method": "defaulted",
+          "confidence": "low"
+        },
+        "ports[0].protocol": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "spec.ports[0].protocol",
+          "discovery_method": "defaulted",
+          "confidence": "low"
+        },
+        "ports": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "spec.ports",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "platform_specific_config": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "spec",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "type": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "name": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "metadata.name",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "id": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "platform": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "image": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "build": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "environment": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "healthcheck": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "volumes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "networks": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "command": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "entrypoint": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "restart_policy": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "scaling": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "availability": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.desired": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.minimum": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.maximum": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.cpu_millicores": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.memory_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.storage_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.cpu_millicores": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.memory_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.storage_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "api",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        }
+      },
+      "name": "api",
+      "type": "other",
+      "platform": "kubernetes",
+      "image": null,
+      "build": null,
+      "replicas": {
+        "desired": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "ports": [
+        {
+          "published": 80,
+          "target": 8080,
+          "protocol": "tcp",
+          "name": null,
+          "node_port": null
+        }
+      ],
+      "resources": {
+        "limits": {
+          "cpu_millicores": null,
+          "memory_bytes": null,
+          "storage_bytes": null
+        },
+        "requests": {
+          "cpu_millicores": null,
+          "memory_bytes": null,
+          "storage_bytes": null
+        }
+      },
+      "environment": [],
+      "healthcheck": null,
+      "volumes": [],
+      "networks": [],
+      "command": null,
+      "entrypoint": null,
+      "restart_policy": null,
+      "scaling": null,
+      "availability": null,
+      "platform_specific_config": {
+        "selector": {
+          "app": "api"
+        },
+        "namespace": "default"
+      }
+    },
+    {
+      "id": "k8s:default:Ingress:public",
+      "source_metadata": {
+        "source_file": "cluster.yaml",
+        "resource_kind": "Ingress",
+        "resource_name": "public",
+        "property_path": "$",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      },
+      "property_sources": {
+        "namespace": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "metadata.namespace",
+          "discovery_method": "defaulted",
+          "confidence": "low"
+        },
+        "platform_specific_config": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "spec",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "type": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "name": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "metadata.name",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "id": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "platform": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "image": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "build": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "ports": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "environment": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "healthcheck": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "volumes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "networks": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "command": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "entrypoint": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "restart_policy": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "scaling": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "availability": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.desired": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.minimum": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.maximum": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.cpu_millicores": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.memory_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.storage_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.cpu_millicores": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.memory_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.storage_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Ingress",
+          "resource_name": "public",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        }
+      },
+      "name": "public",
+      "type": "load_balancer",
+      "platform": "kubernetes",
+      "image": null,
+      "build": null,
+      "replicas": {
+        "desired": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "ports": [],
+      "resources": {
+        "limits": {
+          "cpu_millicores": null,
+          "memory_bytes": null,
+          "storage_bytes": null
+        },
+        "requests": {
+          "cpu_millicores": null,
+          "memory_bytes": null,
+          "storage_bytes": null
+        }
+      },
+      "environment": [],
+      "healthcheck": null,
+      "volumes": [],
+      "networks": [],
+      "command": null,
+      "entrypoint": null,
+      "restart_policy": null,
+      "scaling": null,
+      "availability": null,
+      "platform_specific_config": {
+        "routes": [
+          {
+            "host": "api.example.test",
+            "path": "/",
+            "service": "api",
+            "port": {
+              "number": 80
+            }
+          }
+        ],
+        "class": null,
+        "tls": [],
+        "namespace": "default"
+      }
+    },
+    {
+      "id": "k8s:default:StatefulSet:postgres",
+      "source_metadata": {
+        "source_file": "cluster.yaml",
+        "resource_kind": "StatefulSet",
+        "resource_name": "postgres",
+        "property_path": "$",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      },
+      "property_sources": {
+        "namespace": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "metadata.namespace",
+          "discovery_method": "defaulted",
+          "confidence": "low"
+        },
+        "ports[0].protocol": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "spec.template.spec.containers[0].ports[0].protocol",
+          "discovery_method": "defaulted",
+          "confidence": "low"
+        },
+        "image": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "spec.template.spec.containers[0].image",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "ports": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "spec.template.spec.containers[0].ports",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "volumes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "spec.template.spec.containers[0].volumeMounts",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "platform_specific_config": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "spec",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "type": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "spec.template.spec.containers[0].image",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "name": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "metadata.name",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "id": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "platform": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "build": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "environment": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "healthcheck": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "networks": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "command": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "entrypoint": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "restart_policy": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "scaling": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "availability": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.desired": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.minimum": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.maximum": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.cpu_millicores": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.memory_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.storage_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.cpu_millicores": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.memory_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.storage_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        }
+      },
+      "name": "postgres",
+      "type": "database",
+      "platform": "kubernetes",
+      "image": "postgres:16",
+      "build": null,
+      "replicas": {
+        "desired": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "ports": [
+        {
+          "target": 5432,
+          "name": null,
+          "published": null,
+          "protocol": "tcp"
+        }
+      ],
+      "resources": {
+        "limits": {
+          "cpu_millicores": null,
+          "memory_bytes": null,
+          "storage_bytes": null
+        },
+        "requests": {
+          "cpu_millicores": null,
+          "memory_bytes": null,
+          "storage_bytes": null
+        }
+      },
+      "environment": [],
+      "healthcheck": null,
+      "volumes": [
+        {
+          "name": "data",
+          "mountPath": "/var/lib/postgresql/data",
+          "readOnly": null,
+          "subPath": null,
+          "volume_id": "k8s:default:PersistentVolumeClaim:orders"
+        }
+      ],
+      "networks": [],
+      "command": null,
+      "entrypoint": null,
+      "restart_policy": null,
+      "scaling": null,
+      "availability": null,
+      "platform_specific_config": {
+        "labels": {
+          "app": "db"
+        },
+        "container_name": "postgres",
+        "sidecars": [],
+        "pod_volumes": [
+          {
+            "name": "data",
+            "persistentVolumeClaim": "orders"
+          }
+        ],
+        "init_containers": [],
+        "service_name": "db",
+        "claim_templates": [],
+        "namespace": "default"
+      }
+    },
+    {
+      "id": "k8s:default:Service:db",
+      "source_metadata": {
+        "source_file": "cluster.yaml",
+        "resource_kind": "Service",
+        "resource_name": "db",
+        "property_path": "$",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      },
+      "property_sources": {
+        "namespace": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "metadata.namespace",
+          "discovery_method": "defaulted",
+          "confidence": "low"
+        },
+        "ports[0].target": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "spec.ports[0].targetPort",
+          "discovery_method": "defaulted",
+          "confidence": "low"
+        },
+        "ports[0].protocol": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "spec.ports[0].protocol",
+          "discovery_method": "defaulted",
+          "confidence": "low"
+        },
+        "ports": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "spec.ports",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "platform_specific_config": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "spec",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "type": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "name": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "metadata.name",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "id": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "platform": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "image": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "build": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "environment": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "healthcheck": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "volumes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "networks": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "command": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "entrypoint": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "restart_policy": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "scaling": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "availability": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.desired": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.minimum": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.maximum": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.cpu_millicores": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.memory_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.storage_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.cpu_millicores": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.memory_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.storage_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "Service",
+          "resource_name": "db",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        }
+      },
+      "name": "db",
+      "type": "other",
+      "platform": "kubernetes",
+      "image": null,
+      "build": null,
+      "replicas": {
+        "desired": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "ports": [
+        {
+          "published": 5432,
+          "target": 5432,
+          "protocol": "tcp",
+          "name": null,
+          "node_port": null
+        }
+      ],
+      "resources": {
+        "limits": {
+          "cpu_millicores": null,
+          "memory_bytes": null,
+          "storage_bytes": null
+        },
+        "requests": {
+          "cpu_millicores": null,
+          "memory_bytes": null,
+          "storage_bytes": null
+        }
+      },
+      "environment": [],
+      "healthcheck": null,
+      "volumes": [],
+      "networks": [],
+      "command": null,
+      "entrypoint": null,
+      "restart_policy": null,
+      "scaling": null,
+      "availability": null,
+      "platform_specific_config": {
+        "selector": {
+          "app": "db"
+        },
+        "namespace": "default"
+      }
+    },
+    {
+      "id": "k8s:default:DaemonSet:agent",
+      "source_metadata": {
+        "source_file": "cluster.yaml",
+        "resource_kind": "DaemonSet",
+        "resource_name": "agent",
+        "property_path": "$",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      },
+      "property_sources": {
+        "namespace": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "metadata.namespace",
+          "discovery_method": "defaulted",
+          "confidence": "low"
+        },
+        "image": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "spec.template.spec.containers[0].image",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "platform_specific_config": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "spec",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "type": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "spec.template.spec.containers[0].image",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "name": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "metadata.name",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "id": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "platform": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "build": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "ports": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "environment": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "healthcheck": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "volumes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "networks": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "command": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "entrypoint": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "restart_policy": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "scaling": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "availability": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.desired": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.minimum": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.maximum": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.cpu_millicores": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.memory_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.storage_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.cpu_millicores": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.memory_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.storage_bytes": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "DaemonSet",
+          "resource_name": "agent",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        }
+      },
+      "name": "agent",
+      "type": "other",
+      "platform": "kubernetes",
+      "image": "example/agent:1",
+      "build": null,
+      "replicas": {
+        "desired": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "ports": [],
+      "resources": {
+        "limits": {
+          "cpu_millicores": null,
+          "memory_bytes": null,
+          "storage_bytes": null
+        },
+        "requests": {
+          "cpu_millicores": null,
+          "memory_bytes": null,
+          "storage_bytes": null
+        }
+      },
+      "environment": [],
+      "healthcheck": null,
+      "volumes": [],
+      "networks": [],
+      "command": null,
+      "entrypoint": null,
+      "restart_policy": null,
+      "scaling": null,
+      "availability": null,
+      "platform_specific_config": {
+        "labels": {
+          "app": "agent"
+        },
+        "container_name": "agent",
+        "sidecars": [],
+        "pod_volumes": [],
+        "init_containers": [],
+        "service_name": null,
+        "claim_templates": [],
+        "namespace": "default"
+      }
+    },
+    {
+      "id": "compose:worker",
+      "source_metadata": {
+        "source_file": "compose.yaml",
+        "resource_kind": "ComposeService",
+        "resource_name": "worker",
+        "property_path": "services.worker",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      },
+      "property_sources": {
+        "build.dockerfile": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker.build",
+          "discovery_method": "defaulted",
+          "confidence": "low"
+        },
+        "build": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker.build",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "replicas": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker.deploy.replicas",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "ports": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker.ports",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "environment": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker.environment",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "networks": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker.networks",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "restart_policy": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker.restart",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "platform_specific_config": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "resources.limits.cpu_millicores": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker.deploy.resources.limits.cpus",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "resources.limits.memory_bytes": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker.deploy.resources.limits.memory",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "build.resolved_dockerfile": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker.build",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "build.base_image": {
+          "source_file": "Dockerfile",
+          "resource_kind": "Dockerfile",
+          "resource_name": "runtime",
+          "property_path": "instructions[0].FROM",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "command": {
+          "source_file": "Dockerfile",
+          "resource_kind": "Dockerfile",
+          "resource_name": "runtime",
+          "property_path": "instructions[5].CMD",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "entrypoint": {
+          "source_file": "Dockerfile",
+          "resource_kind": "Dockerfile",
+          "resource_name": "runtime",
+          "property_path": "instructions[4].ENTRYPOINT",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "type": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "name": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "replicas.desired": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker.deploy.replicas",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "id": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "platform": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "image": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "healthcheck": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "volumes": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "scaling": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "availability": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.minimum": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.maximum": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.storage_bytes": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.cpu_millicores": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.memory_bytes": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.storage_bytes": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        }
+      },
+      "name": "worker",
+      "type": "other",
+      "platform": "docker_compose",
+      "image": null,
+      "build": {
+        "context": ".",
+        "target": "runtime",
+        "argument_names": [],
+        "dockerfile": "Dockerfile",
+        "resolved_dockerfile": "Dockerfile",
+        "base_image": "python:3.12-slim"
+      },
+      "replicas": {
+        "desired": 2,
+        "minimum": null,
+        "maximum": null
+      },
+      "ports": [
+        {
+          "target": 9000,
+          "protocol": "tcp",
+          "published": 9091,
+          "host_ip": "127.0.0.1"
+        }
+      ],
+      "resources": {
+        "limits": {
+          "cpu_millicores": 500.0,
+          "memory_bytes": 268435456,
+          "storage_bytes": null
+        },
+        "requests": {
+          "cpu_millicores": null,
+          "memory_bytes": null,
+          "storage_bytes": null
+        }
+      },
+      "environment": [
+        {
+          "name": "CACHE_HOST",
+          "references": [],
+          "property_path": "services.worker.environment.CACHE_HOST"
+        },
+        {
+          "name": "API_TOKEN",
+          "references": [
+            "WORKER_TOKEN"
+          ],
+          "property_path": "services.worker.environment.API_TOKEN"
+        }
+      ],
+      "healthcheck": null,
+      "volumes": [],
+      "networks": [
+        "compose:jobs"
+      ],
+      "command": [
+        "worker.py"
+      ],
+      "entrypoint": [
+        "python"
+      ],
+      "restart_policy": "on-failure",
+      "scaling": null,
+      "availability": null,
+      "platform_specific_config": {
+        "depends_on": {
+          "cache": {
+            "condition": "service_healthy"
+          }
+        }
+      }
+    },
+    {
+      "id": "compose:cache",
+      "source_metadata": {
+        "source_file": "compose.yaml",
+        "resource_kind": "ComposeService",
+        "resource_name": "cache",
+        "property_path": "services.cache",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      },
+      "property_sources": {
+        "image": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache.image",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "volumes": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache.volumes",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "networks": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache.networks",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "healthcheck": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache.healthcheck",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "type": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache.image",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "name": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "id": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "platform": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache",
+          "discovery_method": "inferred",
+          "confidence": "medium"
+        },
+        "build": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "ports": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "environment": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "command": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "entrypoint": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "restart_policy": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "scaling": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "availability": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "platform_specific_config": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.desired": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.minimum": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "replicas.maximum": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.cpu_millicores": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.memory_bytes": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.limits.storage_bytes": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.cpu_millicores": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.memory_bytes": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        },
+        "resources.requests.storage_bytes": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "$",
+          "discovery_method": "unknown",
+          "confidence": "unknown"
+        }
+      },
+      "name": "cache",
+      "type": "cache",
+      "platform": "docker_compose",
+      "image": "redis:7",
+      "build": null,
+      "replicas": {
+        "desired": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "ports": [],
+      "resources": {
+        "limits": {
+          "cpu_millicores": null,
+          "memory_bytes": null,
+          "storage_bytes": null
+        },
+        "requests": {
+          "cpu_millicores": null,
+          "memory_bytes": null,
+          "storage_bytes": null
+        }
+      },
+      "environment": [],
+      "healthcheck": {
+        "interval": "5s",
+        "test": [
+          "CMD",
+          "redis-cli",
+          "ping"
+        ]
+      },
+      "volumes": [
+        {
+          "source": "cache-store",
+          "target": "/data",
+          "type": "volume",
+          "read_only": false,
+          "volume_id": "compose:cache-store"
+        }
+      ],
+      "networks": [
+        "compose:jobs"
+      ],
+      "command": null,
+      "entrypoint": null,
+      "restart_policy": null,
+      "scaling": null,
+      "availability": null,
+      "platform_specific_config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge:1",
+      "source_metadata": {
+        "source_file": "cluster.yaml",
+        "resource_kind": "Deployment",
+        "resource_name": "api",
+        "property_path": "spec.template.spec.containers[0].env[0].value",
+        "discovery_method": "inferred",
+        "confidence": "medium"
+      },
+      "property_sources": {},
+      "source": "k8s:default:Deployment:api",
+      "target": "k8s:default:Service:db",
+      "relationship": "connects_to",
+      "protocol": null,
+      "port": null,
+      "traffic_distribution": null,
+      "discovery_method": "inferred"
+    },
+    {
+      "id": "edge:2",
+      "source_metadata": {
+        "source_file": "cluster.yaml",
+        "resource_kind": "Service",
+        "resource_name": "api",
+        "property_path": "spec.selector",
+        "discovery_method": "inferred",
+        "confidence": "medium"
+      },
+      "property_sources": {},
+      "source": "k8s:default:Service:api",
+      "target": "k8s:default:Deployment:api",
+      "relationship": "routes_to",
+      "protocol": null,
+      "port": null,
+      "traffic_distribution": null,
+      "discovery_method": "inferred"
+    },
+    {
+      "id": "edge:3",
+      "source_metadata": {
+        "source_file": "cluster.yaml",
+        "resource_kind": "Ingress",
+        "resource_name": "public",
+        "property_path": "spec.rules[0].http.paths[0].backend.service",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      },
+      "property_sources": {},
+      "source": "k8s:default:Ingress:public",
+      "target": "k8s:default:Service:api",
+      "relationship": "routes_to",
+      "protocol": "http",
+      "port": 80,
+      "traffic_distribution": null,
+      "discovery_method": "explicit"
+    },
+    {
+      "id": "edge:4",
+      "source_metadata": {
+        "source_file": "cluster.yaml",
+        "resource_kind": "Service",
+        "resource_name": "db",
+        "property_path": "spec.selector",
+        "discovery_method": "inferred",
+        "confidence": "medium"
+      },
+      "property_sources": {},
+      "source": "k8s:default:Service:db",
+      "target": "k8s:default:StatefulSet:postgres",
+      "relationship": "routes_to",
+      "protocol": null,
+      "port": null,
+      "traffic_distribution": null,
+      "discovery_method": "inferred"
+    },
+    {
+      "id": "edge:5",
+      "source_metadata": {
+        "source_file": "compose.yaml",
+        "resource_kind": "ComposeService",
+        "resource_name": "worker",
+        "property_path": "services.worker.environment.CACHE_HOST",
+        "discovery_method": "inferred",
+        "confidence": "medium"
+      },
+      "property_sources": {},
+      "source": "compose:worker",
+      "target": "compose:cache",
+      "relationship": "connects_to",
+      "protocol": null,
+      "port": null,
+      "traffic_distribution": null,
+      "discovery_method": "inferred"
+    },
+    {
+      "id": "edge:6",
+      "source_metadata": {
+        "source_file": "compose.yaml",
+        "resource_kind": "ComposeService",
+        "resource_name": "worker",
+        "property_path": "services.worker.depends_on.cache",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      },
+      "property_sources": {},
+      "source": "compose:worker",
+      "target": "compose:cache",
+      "relationship": "depends_on",
+      "protocol": null,
+      "port": null,
+      "traffic_distribution": null,
+      "discovery_method": "explicit"
+    }
+  ],
+  "networks": [
+    {
+      "id": "compose:jobs",
+      "source_metadata": {
+        "source_file": "compose.yaml",
+        "resource_kind": "ComposeNetwork",
+        "resource_name": "jobs",
+        "property_path": "networks.jobs",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      },
+      "property_sources": {
+        "members[0]": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "worker",
+          "property_path": "services.worker.networks",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "members[1]": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache.networks",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        }
+      },
+      "name": "jobs",
+      "driver": "bridge",
+      "members": [
+        "compose:worker",
+        "compose:cache"
+      ],
+      "configuration": {
+        "driver": "bridge"
+      }
+    }
+  ],
+  "volumes": [
+    {
+      "id": "k8s:default:PersistentVolumeClaim:orders",
+      "source_metadata": {
+        "source_file": "cluster.yaml",
+        "resource_kind": "PersistentVolumeClaim",
+        "resource_name": "orders",
+        "property_path": "spec",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      },
+      "property_sources": {
+        "capacity": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "PersistentVolumeClaim",
+          "resource_name": "orders",
+          "property_path": "spec.resources.requests.storage",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "access_mode": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "PersistentVolumeClaim",
+          "resource_name": "orders",
+          "property_path": "spec.accessModes",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "mount_paths[0]": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "StatefulSet",
+          "resource_name": "postgres",
+          "property_path": "spec.template.spec.containers[0].volumeMounts[0]",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        }
+      },
+      "name": "orders",
+      "type": "PersistentVolumeClaim",
+      "persistent": true,
+      "capacity": "2Gi",
+      "mount_paths": [
+        "/var/lib/postgresql/data"
+      ],
+      "access_mode": [
+        "ReadWriteOnce"
+      ],
+      "configuration": {
+        "volumeName": "orders-pv"
+      }
+    },
+    {
+      "id": "k8s:_cluster:PersistentVolume:orders-pv",
+      "source_metadata": {
+        "source_file": "cluster.yaml",
+        "resource_kind": "PersistentVolume",
+        "resource_name": "orders-pv",
+        "property_path": "spec",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      },
+      "property_sources": {
+        "capacity": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "PersistentVolume",
+          "resource_name": "orders-pv",
+          "property_path": "spec.capacity.storage",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "access_mode": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "PersistentVolume",
+          "resource_name": "orders-pv",
+          "property_path": "spec.accessModes",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        }
+      },
+      "name": "orders-pv",
+      "type": "PersistentVolume",
+      "persistent": true,
+      "capacity": "2Gi",
+      "mount_paths": [],
+      "access_mode": [
+        "ReadWriteOnce"
+      ],
+      "configuration": {}
+    },
+    {
+      "id": "compose:cache-store",
+      "source_metadata": {
+        "source_file": "compose.yaml",
+        "resource_kind": "ComposeVolume",
+        "resource_name": "cache-store",
+        "property_path": "volumes.cache-store",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      },
+      "property_sources": {
+        "mount_paths[0]": {
+          "source_file": "compose.yaml",
+          "resource_kind": "ComposeService",
+          "resource_name": "cache",
+          "property_path": "services.cache.volumes[0]",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        }
+      },
+      "name": "cache-store",
+      "type": "volume",
+      "persistent": true,
+      "capacity": null,
+      "mount_paths": [
+        "/data"
+      ],
+      "access_mode": [],
+      "configuration": {}
+    }
+  ],
+  "deployment_metadata": {
+    "application": {
+      "name": "example",
+      "description": "Example inputs for parser inspection only"
+    },
+    "profile_sources": {
+      "application": {
+        "source_file": "client.yaml",
+        "resource_kind": "ClientInput",
+        "resource_name": "application",
+        "property_path": "application",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      },
+      "workload_profile": {
+        "source_file": "client.yaml",
+        "resource_kind": "ClientInput",
+        "resource_name": "workload_profile",
+        "property_path": "workload_profile",
+        "discovery_method": "explicit",
+        "confidence": "high"
+      }
+    },
+    "kubernetes_resources": [
+      {
+        "id": "k8s:default:ConfigMap:settings",
+        "source_metadata": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "ConfigMap",
+          "resource_name": "settings",
+          "property_path": "$",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "namespace": "default",
+        "configuration": {
+          "keys": [
+            "LOG_LEVEL"
+          ]
+        }
+      },
+      {
+        "id": "k8s:default:HorizontalPodAutoscaler:api-scale",
+        "source_metadata": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "HorizontalPodAutoscaler",
+          "resource_name": "api-scale",
+          "property_path": "$",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "namespace": "default",
+        "configuration": {
+          "scaleTargetRef": {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "api"
+          },
+          "minReplicas": 2,
+          "maxReplicas": 6
+        }
+      },
+      {
+        "id": "k8s:default:NetworkPolicy:restrict-db",
+        "source_metadata": {
+          "source_file": "cluster.yaml",
+          "resource_kind": "NetworkPolicy",
+          "resource_name": "restrict-db",
+          "property_path": "$",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        },
+        "namespace": "default",
+        "configuration": {
+          "podSelector": {
+            "matchLabels": {
+              "app": "db"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ],
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "api"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "compose_references": [],
+    "dockerfiles": {
+      "Dockerfile": [
+        {
+          "base_image": "python:3.12-slim",
+          "exposed_ports": [],
+          "command": null,
+          "entrypoint": null,
+          "arguments": [],
+          "environment": [],
+          "property_sources": {
+            "base_image": "instructions[0].FROM",
+            "workdir": "instructions[1].WORKDIR"
+          },
+          "stage": "base",
+          "parent": null,
+          "source_metadata": {
+            "source_file": "Dockerfile",
+            "resource_kind": "Dockerfile",
+            "resource_name": "base",
+            "property_path": "instructions[0].FROM",
+            "discovery_method": "explicit",
+            "confidence": "high"
+          },
+          "workdir": "/app"
+        },
+        {
+          "base_image": "python:3.12-slim",
+          "exposed_ports": [
+            {
+              "target": 9000,
+              "protocol": "tcp",
+              "property_path": "instructions[3].EXPOSE"
+            }
+          ],
+          "command": [
+            "worker.py"
+          ],
+          "entrypoint": [
+            "python"
+          ],
+          "arguments": [],
+          "environment": [],
+          "property_sources": {
+            "base_image": "instructions[0].FROM",
+            "workdir": "instructions[1].WORKDIR",
+            "entrypoint": "instructions[4].ENTRYPOINT",
+            "command": "instructions[5].CMD"
+          },
+          "stage": "runtime",
+          "parent": "base",
+          "source_metadata": {
+            "source_file": "Dockerfile",
+            "resource_kind": "Dockerfile",
+            "resource_name": "runtime",
+            "property_path": "instructions[2].FROM",
+            "discovery_method": "explicit",
+            "confidence": "high"
+          },
+          "workdir": "/app"
+        }
+      ]
+    },
+    "environment_files": [
+      {
+        "name": "WORKER_TOKEN",
+        "references": [
+          "TEST_TOKEN"
+        ],
+        "source_metadata": {
+          "source_file": ".env.example",
+          "resource_kind": "Environment",
+          "resource_name": "WORKER_TOKEN",
+          "property_path": "line 1",
+          "discovery_method": "explicit",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "workload_profile": {
+    "expected_rps": 20.0,
+    "peak_rps": 60.0,
+    "concurrent_users": null,
+    "request_types": [],
+    "read_write_ratio": null,
+    "traffic_pattern": "burst",
+    "request_distribution": null
+  },
+  "performance_profiles": [],
+  "validation": {
+    "status": "needs_review",
+    "errors": [],
+    "warnings": [
+      "k8s:default:Deployment:api: performance profile missing",
+      "k8s:default:Service:api: type uncertain",
+      "k8s:default:StatefulSet:postgres: CPU limit unknown",
+      "k8s:default:StatefulSet:postgres: memory limit unknown",
+      "k8s:default:StatefulSet:postgres: performance profile missing",
+      "k8s:default:StatefulSet:postgres: no dependencies identified; confirm whether standalone",
+      "k8s:default:Service:db: type uncertain",
+      "k8s:default:DaemonSet:agent: CPU limit unknown",
+      "k8s:default:DaemonSet:agent: memory limit unknown",
+      "k8s:default:DaemonSet:agent: performance profile missing",
+      "k8s:default:DaemonSet:agent: no dependencies identified; confirm whether standalone",
+      "k8s:default:DaemonSet:agent: type uncertain",
+      "compose:worker: performance profile missing",
+      "compose:worker: type uncertain",
+      "compose:cache: CPU limit unknown",
+      "compose:cache: memory limit unknown",
+      "compose:cache: performance profile missing",
+      "compose:cache: no dependencies identified; confirm whether standalone",
+      "k8s:default:NetworkPolicy:restrict-db: verify test network isolation and policy support",
+      "k8s:_cluster:PersistentVolume:orders-pv: review isolated storage and volume binding",
+      "k8s:default:Deployment:api: Provide test environment values and verify secret/config references",
+      "k8s:default:StatefulSet:postgres: Define isolated persistent storage for k8s:default:PersistentVolumeClaim:orders",
+      "k8s:default:StatefulSet:postgres: Verify image startup defaults or provide a startup command",
+      "k8s:default:DaemonSet:agent: DaemonSet needs a test node placement strategy",
+      "k8s:default:DaemonSet:agent: Verify image startup defaults or provide a startup command",
+      "k8s:default:DaemonSet:agent: No ports declared; confirm connectivity or worker-only role",
+      "compose:worker: Confirm the isolated build context and its files are available",
+      "compose:worker: Provide test environment values and verify secret/config references",
+      "compose:cache: Define isolated persistent storage for compose:cache-store",
+      "compose:cache: Verify image startup defaults or provide a startup command",
+      "compose:cache: No ports declared; confirm connectivity or worker-only role",
+      "k8s:default:Service:api: a dependency requires review",
+      "k8s:default:Service:db: a dependency requires review",
+      "k8s:default:Ingress:public: a dependency requires review"
+    ],
+    "unsupported_resources": [],
+    "builder_readiness": {
+      "ready": false,
+      "blockers": [
+        "k8s:default:NetworkPolicy:restrict-db: verify test network isolation and policy support",
+        "k8s:_cluster:PersistentVolume:orders-pv: review isolated storage and volume binding",
+        "k8s:default:Deployment:api: Provide test environment values and verify secret/config references",
+        "k8s:default:StatefulSet:postgres: Define isolated persistent storage for k8s:default:PersistentVolumeClaim:orders",
+        "k8s:default:StatefulSet:postgres: Verify image startup defaults or provide a startup command",
+        "k8s:default:DaemonSet:agent: DaemonSet needs a test node placement strategy",
+        "k8s:default:DaemonSet:agent: Verify image startup defaults or provide a startup command",
+        "k8s:default:DaemonSet:agent: No ports declared; confirm connectivity or worker-only role",
+        "compose:worker: Confirm the isolated build context and its files are available",
+        "compose:worker: Provide test environment values and verify secret/config references",
+        "compose:cache: Define isolated persistent storage for compose:cache-store",
+        "compose:cache: Verify image startup defaults or provide a startup command",
+        "compose:cache: No ports declared; confirm connectivity or worker-only role",
+        "k8s:default:Service:api: a dependency requires review",
+        "k8s:default:Service:db: a dependency requires review",
+        "k8s:default:Ingress:public: a dependency requires review"
+      ],
+      "components": {
+        "k8s:default:Deployment:api": "needs_input",
+        "k8s:default:Service:api": "needs_input",
+        "k8s:default:Ingress:public": "needs_input",
+        "k8s:default:StatefulSet:postgres": "needs_input",
+        "k8s:default:Service:db": "needs_input",
+        "k8s:default:DaemonSet:agent": "needs_input",
+        "compose:worker": "needs_input",
+        "compose:cache": "needs_input"
+      }
+    },
+    "digital_twin_readiness": {
+      "ready": true,
+      "blockers": [],
+      "components": {
+        "k8s:default:Deployment:api": "identified",
+        "k8s:default:Service:api": "identified",
+        "k8s:default:Ingress:public": "identified",
+        "k8s:default:StatefulSet:postgres": "identified",
+        "k8s:default:Service:db": "identified",
+        "k8s:default:DaemonSet:agent": "identified",
+        "compose:worker": "identified",
+        "compose:cache": "identified"
+      }
+    },
+    "calibration": "uncalibrated"
+  }
+}

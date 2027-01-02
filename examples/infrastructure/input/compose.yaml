@@ -1,0 +1,26 @@
+services:
+  worker:
+    build: {context: ., target: runtime}
+    depends_on:
+      cache: {condition: service_healthy}
+    environment:
+      CACHE_HOST: cache
+      API_TOKEN: ${WORKER_TOKEN}
+    deploy:
+      replicas: 2
+      resources:
+        limits: {cpus: "0.5", memory: 256M}
+    ports: ["127.0.0.1:9091:9000"]
+    restart: on-failure
+    networks: [jobs]
+  cache:
+    image: redis:7
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+    volumes: ["cache-store:/data"]
+    networks: [jobs]
+networks:
+  jobs: {driver: bridge}
+volumes:
+  cache-store: {}
