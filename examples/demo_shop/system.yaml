@@ -22,7 +22,7 @@ services:
     cpu_limit_millicores: 1000
     memory_limit_mb: 512
     connection_pool_size: 10
-    timeout_ms: 1000
+    timeout_ms: 2000
     service_time_ms: 35.0
     service_time_source: user_estimate
     service_time_confidence: low
@@ -34,6 +34,7 @@ services:
     cpu_limit_millicores: 1000
     memory_limit_mb: 512
     connection_pool_size: 5
+    # Assumed: load tests call Checkout directly and set no limit.
     timeout_ms: 1000
     service_time_ms: 45.0
     service_time_source: user_estimate
@@ -46,7 +47,7 @@ services:
     cpu_limit_millicores: 1000
     memory_limit_mb: 512
     connection_pool_size: 10
-    timeout_ms: 1500
+    timeout_ms: 2000
     service_time_ms: 25.0
     service_time_source: user_estimate
     service_time_confidence: low
@@ -58,7 +59,7 @@ services:
     cpu_limit_millicores: 1000
     memory_limit_mb: 512
     connection_pool_size: 10
-    timeout_ms: 1000
+    timeout_ms: 2000
     service_time_ms: 12.0
     service_time_source: user_estimate
     service_time_confidence: low

@@ -8,6 +8,8 @@ The canonical Python models are in `src/digital_twin/contracts.py`; the canonica
 
 `service_time_source` records where the service time came from (`benchmark`, `monitoring`, `user_estimate` or `default_profile`) and `service_time_confidence` how far to trust it (`high`, `medium` or `low`). Update both whenever the value changes. They default to `default_profile` and `low`.
 
+`timeout_ms` is how long a caller waits for this service before giving up. In the demo shop, Checkout waits 2 s for Catalog and Payment, and services wait 2 s for `postgres`. The shop applies the limit to each step, such as connecting or waiting for a reply, so a whole call can take a little longer. Checkout's own value is an assumption, because load tests set no limit.
+
 ## Infrastructure ingestion
 
 Parsers return `InfrastructureComponent` objects containing only what the configuration files state. `None` means not specified, and `notes` lists anything the parser could not determine. The twin generator turns them into a `SystemConfig`. Memory values are in MiB.
