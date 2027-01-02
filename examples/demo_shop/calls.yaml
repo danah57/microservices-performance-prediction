@@ -1,0 +1,188 @@
+# Calls each Demo Shop request makes, in the order they run. Written by hand from the code,
+# because manifests do not contain this. tests/twin/test_demo_shop_calls.py runs the services
+# and fails if this file is out of date.
+#
+# calls_per_request describes a successful request. Not listed: health checks, metrics scraping
+# and the one-time database migration. See docs/topology.md.
+schema_version: 1
+calls:
+  # Checkout
+  - source: checkout
+    source_operation: POST /checkout
+    target: catalog
+    operation: GET /products
+    protocol: http
+    mode: synchronous
+    calls_per_request: 1
+    evidence: checkout/main.py
+  - source: checkout
+    source_operation: POST /checkout
+    target: payment
+    operation: POST /authorize
+    protocol: http
+    mode: synchronous
+    calls_per_request: 1
+    evidence: checkout/main.py
+  - source: checkout
+    source_operation: POST /checkout
+    target: postgres
+    operation: INSERT orders, order_items
+    protocol: sql
+    mode: synchronous
+    calls_per_request: 1
+    evidence: checkout/main.py
+  - source: checkout
+    source_operation: GET /orders/{order_id}
+    target: postgres
+    operation: SELECT orders, order_items, products
+    protocol: sql
+    mode: synchronous
+    calls_per_request: 1
+    evidence: checkout/main.py
+  # Catalog
+  - source: catalog
+    source_operation: GET /products
+    target: postgres
+    operation: SELECT products
+    protocol: sql
+    mode: synchronous
+    calls_per_request: 1
+    evidence: catalog/main.py
+  - source: catalog
+    source_operation: GET /products/{product_id}
+    target: postgres
+    operation: SELECT products
+    protocol: sql
+    mode: synchronous
+    calls_per_request: 1
+    evidence: catalog/main.py
+  - source: catalog
+    source_operation: GET /products/{product_id}/image
+    target: postgres
+    operation: SELECT product_images
+    protocol: sql
+    mode: synchronous
+    calls_per_request: 1
+    evidence: catalog/main.py
+  # Catalog, product administration
+  - source: catalog
+    source_operation: GET /admin/products
+    target: postgres
+    operation: SELECT products
+    protocol: sql
+    mode: synchronous
+    calls_per_request: 1
+    evidence: catalog/admin.py
+  - source: catalog
+    source_operation: POST /admin/products
+    target: postgres
+    operation: INSERT products, product_images
+    protocol: sql
+    mode: synchronous
+    calls_per_request: 1
+    evidence: catalog/admin.py
+  - source: catalog
+    source_operation: PUT /admin/products/{product_id}
+    target: postgres
+    operation: UPDATE products, product_images
+    protocol: sql
+    mode: synchronous
+    calls_per_request: 1
+    evidence: catalog/admin.py
+  - source: catalog
+    source_operation: DELETE /admin/products/{product_id}
+    target: postgres
+    operation: UPDATE products
+    protocol: sql
+    mode: synchronous
+    calls_per_request: 1
+    evidence: catalog/admin.py
+  # Frontend: nginx passes /api requests on without the /api prefix
+  - source: frontend
+    source_operation: GET /api/products
+    target: catalog
+    operation: GET /products
+    protocol: http
+    mode: synchronous
+    calls_per_request: 1
+    evidence: frontend/nginx.conf.template
+  - source: frontend
+    source_operation: GET /api/products/{product_id}
+    target: catalog
+    operation: GET /products/{product_id}
+    protocol: http
+    mode: synchronous
+    calls_per_request: 1
+    evidence: frontend/nginx.conf.template
+  - source: frontend
+    source_operation: GET /api/products/{product_id}/image
+    target: catalog
+    operation: GET /products/{product_id}/image
+    protocol: http
+    mode: synchronous
+    calls_per_request: 1
+    evidence: frontend/nginx.conf.template
+  - source: frontend
+    source_operation: POST /api/admin/login
+    target: catalog
+    operation: POST /admin/login
+    protocol: http
+    mode: synchronous
+    calls_per_request: 1
+    evidence: frontend/nginx.conf.template
+  - source: frontend
+    source_operation: POST /api/admin/logout
+    target: catalog
+    operation: POST /admin/logout
+    protocol: http
+    mode: synchronous
+    calls_per_request: 1
+    evidence: frontend/nginx.conf.template
+  - source: frontend
+    source_operation: GET /api/admin/products
+    target: catalog
+    operation: GET /admin/products
+    protocol: http
+    mode: synchronous
+    calls_per_request: 1
+    evidence: frontend/nginx.conf.template
+  - source: frontend
+    source_operation: POST /api/admin/products
+    target: catalog
+    operation: POST /admin/products
+    protocol: http
+    mode: synchronous
+    calls_per_request: 1
+    evidence: frontend/nginx.conf.template
+  - source: frontend
+    source_operation: PUT /api/admin/products/{product_id}
+    target: catalog
+    operation: PUT /admin/products/{product_id}
+    protocol: http
+    mode: synchronous
+    calls_per_request: 1
+    evidence: frontend/nginx.conf.template
+  - source: frontend
+    source_operation: DELETE /api/admin/products/{product_id}
+    target: catalog
+    operation: DELETE /admin/products/{product_id}
+    protocol: http
+    mode: synchronous
+    calls_per_request: 1
+    evidence: frontend/nginx.conf.template
+  - source: frontend
+    source_operation: POST /api/checkout
+    target: checkout
+    operation: POST /checkout
+    protocol: http
+    mode: synchronous
+    calls_per_request: 1
+    evidence: frontend/nginx.conf.template
+  - source: frontend
+    source_operation: GET /api/orders/{order_id}
+    target: checkout
+    operation: GET /orders/{order_id}
+    protocol: http
+    mode: synchronous
+    calls_per_request: 1
+    evidence: frontend/nginx.conf.template
